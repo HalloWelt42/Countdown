@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "烟花"
     }
+  },
+  "teilen": {
+    "seite": "分享 {name}",
+    "taste": "分享",
+    "kopieren": "复制链接",
+    "kopiert": "已复制",
+    "kopierenFehler": "无法复制"
   }
 }, ereignisse };

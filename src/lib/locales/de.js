@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "Feuerwerk"
     }
+  },
+  "teilen": {
+    "seite": "{name} teilen",
+    "taste": "Teilen",
+    "kopieren": "Link kopieren",
+    "kopiert": "Kopiert",
+    "kopierenFehler": "Kopieren ging nicht"
   }
 }, ereignisse };

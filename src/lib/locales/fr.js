@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "Feu d'artifice"
     }
+  },
+  "teilen": {
+    "seite": "Partager {name}",
+    "taste": "Partager",
+    "kopieren": "Copier le lien",
+    "kopiert": "Copié",
+    "kopierenFehler": "Copie impossible"
   }
 }, ereignisse };

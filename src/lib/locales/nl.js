@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "Vuurwerk"
     }
+  },
+  "teilen": {
+    "seite": "{name} delen",
+    "taste": "Delen",
+    "kopieren": "Link kopiëren",
+    "kopiert": "Gekopieerd",
+    "kopierenFehler": "Kopiëren lukte niet"
   }
 }, ereignisse };

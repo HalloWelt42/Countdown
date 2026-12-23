@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "Fajerwerki"
     }
+  },
+  "teilen": {
+    "seite": "Udostępnij {name}",
+    "taste": "Udostępnij",
+    "kopieren": "Kopiuj link",
+    "kopiert": "Skopiowano",
+    "kopierenFehler": "Nie udało się skopiować"
   }
 }, ereignisse };

@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Die ganze Seite ist der Countdown: das Bild aus RadioHub füllt das Fenster, oben rechts liegen Ton, Vollbild und
-  // Einstellungen, unten steht leise, von wem es kommt. Ruht die Maus, treten Tasten und Fußzeile zurück.
+  // Die ganze Seite ist der Countdown: das Bild aus RadioHub füllt das Fenster, oben rechts liegen Ton, Vollbild,
+  // Einstellungen und Teilen, unten steht leise, von wem es kommt. Ruht die Maus, treten Tasten und Fußzeile zurück.
   import Countdownbild from "./components/ereignisse/Countdownbild.svelte";
   import Ladebild from "./components/ereignisse/Ladebild.svelte";
   import TonTaste from "./components/ereignisse/TonTaste.svelte";
@@ -14,6 +14,7 @@
   import { t } from "./lib/i18n.svelte.js";
   import { geraetespracheAnwenden } from "./lib/sprache";
   import { countdownOffen } from "./lib/telefon/wachHalten.svelte.js";
+  import { COUNTDOWN, seiteTeilen } from "./lib/weitergeben";
   import { vollbild } from "./lib/vollbild.svelte";
 
   const RUHE_MS = 6000;
@@ -46,6 +47,15 @@
   }
   $effect(() => { regung(); return () => clearTimeout(frist); });
 
+  // ohne das Teilen des Geräts liegt der Link in der Zwischenablage: kurz ein Haken statt des Symbols
+  const KOPIERT_MS = 2500;
+  let kopiert = $state(false);
+  async function teilen() {
+    kopiert = (await seiteTeilen(COUNTDOWN)) === "kopiert";
+    if (kopiert) setTimeout(() => (kopiert = false), KOPIERT_MS);
+  }
+  const teilenText = $derived(kopiert ? t("teilen.kopiert") : t("teilen.seite", { name: COUNTDOWN.name }));
+
   function taste(e: KeyboardEvent) {
     regung();
     if (e.key === "Escape") { if (ereignisse.inVorschau) ereignisse.schliessen(); else tafel = false; }
@@ -67,6 +77,7 @@
     {#if ereignisse.show}<TonTaste />{/if}
     <VollbildTaste />
     <button class="rund" type="button" aria-expanded={tafel} aria-label={t("telefon.einstellungen")} title={t("telefon.einstellungen")} onclick={() => (tafel = !tafel)}><i class="fa-solid fa-sliders"></i></button>
+    <button class="rund" type="button" aria-label={teilenText} title={teilenText} onclick={teilen}><i class="fa-solid {kopiert ? "fa-check" : "fa-share-nodes"}"></i></button>
   </div>
 
   <footer class="cd-fuss">

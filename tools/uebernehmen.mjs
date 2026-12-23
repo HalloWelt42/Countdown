@@ -21,12 +21,14 @@ const DATEIEN = [
   "components/ereignisse/Countdownbild.svelte", "components/ereignisse/Ladebild.svelte", "components/ereignisse/TonTaste.svelte", "components/ereignisse/VollbildTaste.svelte", "components/ereignisse/feuerwerk.ts",
   "components/einstellungen/SilvesterTeil.svelte", "components/einstellungen/Karte.svelte",
   "components/bausteine/Schalter.svelte",
+  "lib/weitergeben.ts", "components/weitergeben/Weitergabe.svelte", "components/weitergeben/QrBild.svelte",
   "stil/radio-marken.css", "stil/vorlagen/grund.css", "stil/vorlagen/hifi.css", "stil/bausteine.css", "stil/einstellungen.css",
-  "stil/ereignisse.css", "stil/schrift.css",
+  "stil/ereignisse.css", "stil/schrift.css", "stil/weitergeben.css",
 ];
 
 // Texte, die außerhalb der Ereignisse gebraucht werden: je Sprache aus RadioHub gelesen
-const TEXTE = ["schale.schliessen", "schale.sprache", "telefon.einstellungen", "neues.sterne", "einstellungen.karte.aussehen", "einstellungen.geraet.silvestershow"];
+const TEXTE = ["schale.schliessen", "schale.sprache", "telefon.einstellungen", "neues.sterne", "einstellungen.karte.aussehen", "einstellungen.geraet.silvestershow",
+  "teilen.seite", "teilen.taste", "teilen.kopieren", "teilen.kopiert", "teilen.kopierenFehler"];
 
 const alle = (pfad) => (statSync(join(QUELLE, pfad)).isDirectory() ? readdirSync(join(QUELLE, pfad)).flatMap((n) => alle(`${pfad}/${n}`)) : [pfad]);
 const TEXTDATEI = /\.(ts|js|svelte|css|md)$/;

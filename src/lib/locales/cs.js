@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "Ohňostroj"
     }
+  },
+  "teilen": {
+    "seite": "Sdílet {name}",
+    "taste": "Sdílet",
+    "kopieren": "Kopírovat odkaz",
+    "kopiert": "Zkopírováno",
+    "kopierenFehler": "Kopírování se nezdařilo"
   }
 }, ereignisse };

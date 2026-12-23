@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "Fyrværkeri"
     }
+  },
+  "teilen": {
+    "seite": "Del {name}",
+    "taste": "Del",
+    "kopieren": "Kopiér link",
+    "kopiert": "Kopieret",
+    "kopierenFehler": "Kunne ikke kopiere"
   }
 }, ereignisse };

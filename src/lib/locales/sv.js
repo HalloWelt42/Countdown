@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "Fyrverkeri"
     }
+  },
+  "teilen": {
+    "seite": "Dela {name}",
+    "taste": "Dela",
+    "kopieren": "Kopiera länk",
+    "kopiert": "Kopierad",
+    "kopierenFehler": "Kunde inte kopiera"
   }
 }, ereignisse };

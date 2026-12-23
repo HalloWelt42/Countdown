@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "Artificii"
     }
+  },
+  "teilen": {
+    "seite": "Distribuie {name}",
+    "taste": "Distribuie",
+    "kopieren": "Copiază linkul",
+    "kopiert": "Copiat",
+    "kopierenFehler": "Copierea nu a reușit"
   }
 }, ereignisse };

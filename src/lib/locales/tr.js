@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "Havai fişek"
     }
+  },
+  "teilen": {
+    "seite": "{name} paylaş",
+    "taste": "Paylaş",
+    "kopieren": "Bağlantıyı kopyala",
+    "kopiert": "Kopyalandı",
+    "kopierenFehler": "Kopyalanamadı"
   }
 }, ereignisse };

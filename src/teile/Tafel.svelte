@@ -1,11 +1,13 @@
 <script lang="ts">
-  // Einstellungen als Tafel am Rand: Feuerwerk, seine Dauer und die Sprache
+  // Einstellungen als Tafel am Rand: Feuerwerk, seine Dauer und die Sprache, darunter der QR-Code zum Weitergeben
   import { Auswahl } from "appkern-oberflaeche";
   import SilvesterTeil from "../components/einstellungen/SilvesterTeil.svelte";
   import Karte from "../components/einstellungen/Karte.svelte";
+  import Weitergabe from "../components/weitergeben/Weitergabe.svelte";
   import Schalter from "../components/bausteine/Schalter.svelte";
   import { ereignisse } from "../lib/ereignisse/stand.svelte";
   import { currentLanguage, t } from "../lib/i18n.svelte.js";
+  import { COUNTDOWN } from "../lib/weitergeben";
   import { geraetespracheSetzen, SPRACHANGEBOT } from "../lib/sprache";
 
   let { onzu }: { onzu: () => void } = $props();
@@ -28,5 +30,6 @@
         <Auswahl wert={sprache} optionen={sprachen} symbol="fa-language" titel={t("schale.sprache")} onwahl={(c: string) => geraetespracheSetzen(c)} /></div>
     </div>
   </Karte>
+  <Weitergabe seite={COUNTDOWN} />
   </div>
 </div>

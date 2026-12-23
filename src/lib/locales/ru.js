@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "Фейерверк"
     }
+  },
+  "teilen": {
+    "seite": "Поделиться {name}",
+    "taste": "Поделиться",
+    "kopieren": "Копировать ссылку",
+    "kopiert": "Скопировано",
+    "kopierenFehler": "Не удалось скопировать"
   }
 }, ereignisse };

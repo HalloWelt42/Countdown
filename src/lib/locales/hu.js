@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "Tűzijáték"
     }
+  },
+  "teilen": {
+    "seite": "{name} megosztása",
+    "taste": "Megosztás",
+    "kopieren": "Link másolása",
+    "kopiert": "Másolva",
+    "kopierenFehler": "A másolás nem sikerült"
   }
 }, ereignisse };

@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "花火"
     }
+  },
+  "teilen": {
+    "seite": "{name}を共有",
+    "taste": "共有",
+    "kopieren": "リンクをコピー",
+    "kopiert": "コピーしました",
+    "kopierenFehler": "コピーできませんでした"
   }
 }, ereignisse };

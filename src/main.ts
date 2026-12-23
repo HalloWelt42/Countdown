@@ -11,6 +11,7 @@ import "./stil/vorlagen/hifi.css";
 import "./stil/bausteine.css";
 import "./stil/einstellungen.css";
 import "./stil/ereignisse.css";
+import "./stil/weitergeben.css";
 import "./stil/schrift.css";
 import "./seite.css";
 

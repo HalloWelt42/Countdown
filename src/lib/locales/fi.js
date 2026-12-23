@@ -19,5 +19,12 @@ export default { ...{
     "geraet": {
       "silvestershow": "Ilotulitus"
     }
+  },
+  "teilen": {
+    "seite": "Jaa {name}",
+    "taste": "Jaa",
+    "kopieren": "Kopioi linkki",
+    "kopiert": "Kopioitu",
+    "kopierenFehler": "Kopiointi ei onnistunut"
   }
 }, ereignisse };
