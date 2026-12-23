@@ -4,6 +4,7 @@
   import Countdownbild from "./components/ereignisse/Countdownbild.svelte";
   import Ladebild from "./components/ereignisse/Ladebild.svelte";
   import TonTaste from "./components/ereignisse/TonTaste.svelte";
+  import Kaffeetasse from "./teile/Kaffeetasse.svelte";
   import Tafel from "./teile/Tafel.svelte";
   import VollbildTaste from "./components/ereignisse/VollbildTaste.svelte";
   import { ENDSPURT_MS, stellen, uhr } from "./lib/ereignisse/rechnen";
@@ -16,6 +17,7 @@
   import { vollbild } from "./lib/vollbild.svelte";
 
   const RUHE_MS = 6000;
+  const SPENDE = "https://ko-fi.com/HalloWelt42";
   geraetespracheAnwenden();
   void sterneLaden();
   // beim ersten Start alles holen, danach stockt nichts mehr
@@ -70,6 +72,7 @@
   <footer class="cd-fuss">
     <a href={PROFIL} target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>HalloWelt42</a>
     <a href={QUELLCODE} target="_blank" rel="noopener" title={t("neues.sterne")} aria-label={t("neues.sterne")}><i class="fa-solid fa-star"></i>{github.sterne ?? ""}</a>
+    <a href={SPENDE} target="_blank" rel="noopener" title="Ko-fi" aria-label="Ko-fi"><Kaffeetasse /></a>
   </footer>
 </main>
 

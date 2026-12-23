@@ -7,6 +7,8 @@ body { background: #04060e; overflow: hidden; }
 .cd-tasten .rund, .cd-seite.er-ebene .cd-tasten :is(.er-ton, .er-voll) { position: static; inline-size: 44px; block-size: 44px; }
 .cd-fuss { position: absolute; z-index: 1; inset-block-end: calc(10px + env(safe-area-inset-bottom)); inset-inline: 0; display: flex; justify-content: center; gap: 6px; font-size: 14px; pointer-events: none; transition: opacity .6s; }
 .cd-fuss a { pointer-events: auto; display: inline-flex; align-items: center; gap: 7px; min-block-size: 32px; padding-inline: 8px; color: rgba(255, 255, 255, .5); text-decoration: none; }
+/* Dampf oben, Tasse unten: ein Hauch höher, damit der Tassenkörper mit den Nachbarn fluchtet */
+.cd-tasse { inline-size: 19px; block-size: 19px; margin-block-start: -4px; }
 .cd-fuss a:hover, .cd-fuss a:focus-visible { color: #fff; }
 .cd-seite.ruht { cursor: none; }
 .cd-seite.ruht .cd-tasten { opacity: 0; }
