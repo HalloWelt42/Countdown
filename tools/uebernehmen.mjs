@@ -16,20 +16,17 @@ const DATEIEN = [
   "lib/ereignisse/ablage.ts", "lib/ereignisse/rechnen.ts", "lib/ereignisse/sprache.ts", "lib/ereignisse/stand.svelte.ts",
   "lib/ereignisse/show", "lib/party/licht/kern.js", "lib/party/licht/klangbild.js", "lib/party/licht/bibliothek.wgsl.js",
   "lib/vollbild.svelte.ts", "lib/telefon/wachHalten.svelte.js",
-  "lib/i18n.js", "lib/i18n.svelte.js", "lib/darstellung-vorab.ts", "lib/darstellung.svelte.ts", "lib/sprache.ts", "lib/radio/statisch/speicher.ts",
+  "lib/i18n.js", "lib/i18n.svelte.js", "lib/sprache.ts", "lib/radio/statisch/speicher.ts",
   "lib/locales/ereignisse",
   "components/ereignisse/Countdownbild.svelte", "components/ereignisse/Ladebild.svelte", "components/ereignisse/TonTaste.svelte", "components/ereignisse/VollbildTaste.svelte", "components/ereignisse/feuerwerk.ts",
-  "components/einstellungen/EreignisseTeil.svelte", "components/einstellungen/SilvesterTeil.svelte", "components/einstellungen/Karte.svelte",
-  "components/bausteine/HaltenTaste.svelte", "components/bausteine/Schalter.svelte",
+  "components/einstellungen/SilvesterTeil.svelte", "components/einstellungen/Karte.svelte",
+  "components/bausteine/Schalter.svelte",
   "stil/radio-marken.css", "stil/vorlagen/grund.css", "stil/vorlagen/hifi.css", "stil/bausteine.css", "stil/einstellungen.css",
   "stil/ereignisse.css", "stil/schrift.css",
 ];
 
 // Texte, die außerhalb der Ereignisse gebraucht werden: je Sprache aus RadioHub gelesen
-const TEXTE = ["common.halten", "schale.schliessen", "schale.sprache", "schale.thema", "schale.thema_hell", "schale.thema_dunkel",
-  "schale.thema_system", "schale.schrift", "schale.kleiner", "schale.groesser", "schale.schrift_mittel", "schale.schrift_gross",
-  "schale.schrift_sehr-gross", "einstellungen.an", "einstellungen.aus", "einstellungen.abbrechen", "einstellungen.leiste.speichern",
-  "telefon.einstellungen", "neues.sterne", "einstellungen.karte.aussehen", "einstellungen.geraet.silvestershow"];
+const TEXTE = ["schale.schliessen", "schale.sprache", "telefon.einstellungen", "neues.sterne", "einstellungen.karte.aussehen", "einstellungen.geraet.silvestershow"];
 
 const alle = (pfad) => (statSync(join(QUELLE, pfad)).isDirectory() ? readdirSync(join(QUELLE, pfad)).flatMap((n) => alle(`${pfad}/${n}`)) : [pfad]);
 const TEXTDATEI = /\.(ts|js|svelte|css|md)$/;

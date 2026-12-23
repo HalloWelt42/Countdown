@@ -1,6 +1,6 @@
 # Countdown
 
-Countdown für Silvester und eigene Ereignisse, mit Feuerwerk im Browser. Nichts installieren, einfach öffnen:
+Countdown für Silvester, mit Feuerwerk im Browser. Nichts installieren, einfach öffnen:
 
 **https://hallowelt42.github.io/Countdown/**
 
@@ -8,15 +8,15 @@ Countdown für Silvester und eigene Ereignisse, mit Feuerwerk im Browser. Nichts
 
 ## Was es kann
 
-- **Countdown** zu Silvester oder zum nächsten eigenen Ereignis: Geburtstag, Hochzeit, Urlaub, Anpfiff
+- **Countdown** zu Silvester, jedes Jahr von allein
 - **Feuerwerk** auf der Grafikkarte: Kugeln, Ringe, Herzen, Spiralen, Weiden, Goldregen, Kometenfächer, einfache Raketen, Heuler und Serienknaller über einer Stadt am Wasser
-- **Letzte zehn Sekunden** und das neue Jahr (oder der Name des Ereignisses) als Schrift aus Funken
+- **Letzte zehn Sekunden** und das neue Jahr als Schrift aus Funken
 - **Dauer** der Show von 5 bis 90 Minuten, ab Werk 10, oder kurz mit einer Minute
 - **Knalle, Heuler und Raketenstarts** aus echten Aufnahmen, mit Hall und Entfernung; der Ton lässt sich abschalten
-- **Vorschau** jederzeit, für jedes Ereignis
-- **Vollbild**, 20 Sprachen, Hell, Dunkel und System, drei Schriftgrößen, auch am Telefon
+- **Vorschau** jederzeit
+- **Vollbild**, 20 Sprachen, auch am Telefon
 
-Ereignisse und Einstellungen bleiben im Browser des Geräts. Die Seite lädt nichts von anderen Servern.
+Einstellungen bleiben im Browser des Geräts. Die Seite lädt nichts von anderen Servern.
 
 ## Browser
 

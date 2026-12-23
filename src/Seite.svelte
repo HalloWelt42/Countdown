@@ -13,7 +13,6 @@
   import { t } from "./lib/i18n.svelte.js";
   import { geraetespracheAnwenden } from "./lib/sprache";
   import { countdownOffen } from "./lib/telefon/wachHalten.svelte.js";
-  import { appState } from "./lib/store.svelte.js";
   import { vollbild } from "./lib/vollbild.svelte";
 
   const RUHE_MS = 6000;
@@ -48,14 +47,14 @@
   function taste(e: KeyboardEvent) {
     regung();
     if (e.key === "Escape") { if (ereignisse.inVorschau) ereignisse.schliessen(); else tafel = false; }
-    else if (e.key === "f" && !e.metaKey && !e.ctrlKey && !e.altKey && !(e.target as Element).closest("input")) void vollbild.umschalten();
+    else if (e.key === "f" && !e.metaKey && !e.ctrlKey && !e.altKey) void vollbild.umschalten();
   }
 </script>
 
 <svelte:head><title>{titel}</title></svelte:head>
 <svelte:window onkeydown={taste} onpointermove={regung} onpointerdown={regung} />
 
-<!-- immer dunkel: dahinter liegt der Nachthimmel; der gewählte Modus gilt für die Einstellungen -->
+<!-- immer dunkel: dahinter liegt der Nachthimmel -->
 <main class="er-ebene cd-seite" data-theme="dunkel" class:feiern={!!c && c.rest <= 0} class:mit-show={mitShow && !!c} class:ruht={ruht && !tafel}>
   {#if ereignisse.laedt !== null}<Ladebild anteil={ereignisse.laedt} />{:else if c}<Countdownbild {c} tonAn={ereignisse.ton} bind:mitShow />{/if}
 
@@ -78,4 +77,3 @@
   <button class="cd-daneben" type="button" tabindex="-1" aria-label={t("schale.schliessen")} onclick={() => (tafel = false)}></button>
   <Tafel onzu={() => (tafel = false)} />
 {/if}
-{#if appState.toast}<div class="rh-band" class:fehler={appState.toast.type === "error"} role="status"><i class="fa-solid fa-circle-exclamation"></i><span>{appState.toast.message}</span></div>{/if}

@@ -1,7 +1,7 @@
-/* Anordnung dieser Seite; Bild, Liste und Formular bringen ihre Gestaltung aus RadioHub mit (stil/) */
+/* Anordnung dieser Seite; Bild und Schalter bringen ihre Gestaltung aus RadioHub mit (stil/) */
 html, body, #app { block-size: 100%; margin: 0; }
 body { background: #04060e; overflow: hidden; }
-/* Hier ist das Bild die Seite selbst und liegt immer unter Einstellungen und Meldungen, egal wie hoch die Ebene in RadioHub sitzt */
+/* Hier ist das Bild die Seite selbst und liegt immer unter den Einstellungen, egal wie hoch die Ebene in RadioHub sitzt */
 .er-ebene.cd-seite { z-index: 0; background: #04060e; backdrop-filter: none; }
 .cd-tasten { position: absolute; z-index: 1; inset-block-start: calc(16px + env(safe-area-inset-top)); inset-inline-end: calc(16px + env(safe-area-inset-right)); display: flex; gap: 10px; transition: opacity .6s; }
 .cd-tasten .rund, .cd-seite.er-ebene .cd-tasten :is(.er-ton, .er-voll) { position: static; inline-size: 44px; block-size: 44px; }
@@ -25,4 +25,3 @@ body { background: #04060e; overflow: hidden; }
 .cd-tafel-kopf .rund { inline-size: 44px; block-size: 44px; }
 .cd-wahlen { display: grid; gap: 18px; }
 .cd-wahlen > .rh-schalter { justify-self: start; }
-.rh-band { --rh-band-unten: 60px; z-index: 430; }

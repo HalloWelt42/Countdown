@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Countdown für Silvester und eigene Ereignisse, mit Feuerwerk auf der Grafikkarte",
+  "description": "Countdown für Silvester, mit Feuerwerk auf der Grafikkarte",
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "vite",
