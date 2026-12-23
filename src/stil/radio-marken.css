@@ -1,0 +1,114 @@
+/* Marken des Radios, für alle Vorlagen gleich: Maße, Schriften und die Farben der Marke RadioHub (aus dem abgenommenen
+   Entwurf mockups/radio-filter/radio-marken.css, RAD-3). Das Aussehen (Material, Licht, Schatten, Flächen) steht je
+   Vorlage in vorlagen/<name>.css (vorlagen/grund.css für jede Vorlage des Appkerns ohne eigene Radio-Marken); die
+   Bausteine (bausteine.css) und die Anordnung (rechner.css, telefon.css) lesen nur Marken.
+
+   Schichten (Entscheidung 24): 1. Marken (diese Datei, die Marken des Appkerns und die Vorlage) 2. Bausteine 3. Seiten
+   (Anordnung). Ein neues Thema braucht nur vorlagen/<name>.css mit den Marken --rh-* und optional eigene Bausteine.
+   Die Schriftstufen (data-schrift: mittel, gross, sehr-gross) stehen in den Marken des Appkerns. */
+
+/* ═══ Maße und Schriften ═══ */
+:root {
+  --rh-rand: clamp(12px, 1.8vw, 28px);        /* Seitenrand; am Telefon ein schmales Maß */
+  --rh-ueberstand: 24px;                       /* so weit ragt die Navigation in den Inhalt */
+  --rh-kanzel-ueberstand: 46px;                /* so weit ragt das Lautstärkegehäuse der Kanzel über die Liste */
+  --rh-taste: 46px;                            /* Tasten der Abspielleiste und Werkzeugleisten */
+  --rh-taste-klein: 42px;                      /* Chips, Hinweise, Tasten in Karten */
+  --rh-pille: 999px;                           /* Rundung von Pillen (Navigation, Schienen) */
+  --rh-filter-breite: calc(var(--gross) * 18); /* Seitenleiste der Schnellfilter wächst mit der Schrift */
+  --rh-schrift-logo: "Orbitron", var(--schrift-zahl); /* Schriftzug RadioHub, wie in der heutigen App */
+  /* Zahlen in Barlow mit gleich breiten Ziffern (RAD-52): Chakra Petch kennt keine gleich breiten Ziffern ("1111" ist
+     ein Drittel schmaler als "8888"), jede hochzählende Zeit wackelte. Die Vorlagen mit eigener Zahlenschrift
+     (data-vorlage) behalten ihre; gleich breite Ziffern gelten überall, auch in Barlow im Fließtext. */
+  --schrift-zahl: "Barlow", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  /* Orbitron für Köpfe und ruhige Zahlen (RAD-78, Wahl D). Orbitron hat keine gleich breiten Ziffern: laufende Zahlen
+     (Zeiten, Restzeiten, Puffer) bleiben in --schrift-zahl, Orbitron nur für Zahlen, die stehen. Orbitron läuft breiter,
+     darum kleiner gesetzt (--orbitron-mass) und mit weniger Sperrung. */
+  --schrift-orbitron: "Orbitron", system-ui, sans-serif;
+  --orbitron-mass: .86;
+}
+
+/* ═══ Farben der Marke RadioHub ═══ in jeder Vorlage gleich */
+:root {
+  --rh-logo: #4a90d9;                          /* Schriftzug, dunkel */
+  /* Zeichen PRO neben dem Schriftzug (Nutzer 20.11.2026): poliertes Gold in 3D, Schrift wie RadioHub. Fläche mit
+     Lichtkante oben und Horizont in der Mitte, die Kanten der Prägung nach unten rechts dunkler, darunter ein
+     weicher Schatten. Glanz gehört hier zum Material, nicht zu einem Licht. */
+  --rh-gold-flaeche: linear-gradient(180deg, #fffbe6 0%, #ffe9a0 16%, #f2c64a 38%, #b47a16 50%, #d9a23a 58%, #ffe08a 82%, #fff4c4 100%);
+  --rh-gold-glanz: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .75) 46%, transparent 58%);
+  --rh-gold-kante-1: #c18a1e;
+  --rh-gold-kante-2: #94620d;
+  --rh-gold-kante-3: #6a4306;
+  --rh-gold-schatten: rgb(40 24 0 / .55);
+  /* Zeichen BASIC der Webversion (Nutzer 20.11.2026: "in silber BASIC"): poliertes Silber, gleiche Prägung wie PRO */
+  --rh-silber-flaeche: linear-gradient(180deg, #ffffff 0%, #eef1f4 16%, #c3c9d0 38%, #7d858f 50%, #a4abb4 58%, #e6eaee 82%, #f8fafb 100%);
+  --rh-silber-kante-1: #8a929b;
+  --rh-silber-kante-2: #5f666e;
+  --rh-silber-kante-3: #3d434a;
+  --rh-silber-schatten: rgb(10 14 20 / .55);
+  /* Unterzeile im Dunkeln: die Farben zweimal hintereinander und zurück zur ersten, damit das Lauflicht nahtlos kreist */
+  --rh-regenbogen: linear-gradient(90deg, #e04a78, #e07a3a, #d8b23a, #3cd27e, #39b8e0, #6a5ae0, #c450e0,
+    #e04a78, #e07a3a, #d8b23a, #3cd27e, #39b8e0, #6a5ae0, #c450e0, #e04a78);
+  --rh-anzeige: var(--led-gruen);              /* Leuchtschrift der Anzeigen (wie heute grün) */
+  --rh-licht-aus: #07090b;                     /* Grund eines dunklen Lichts (aus geschaltete Leuchten) */
+  --rh-licht-unbekannt: #1a1e24;               /* Qualität unbekannt: Lichter schraffiert */
+  --rh-schraffur: rgb(255 255 255 / .08);      /* Schraffur auf dunklem Licht */
+  --rh-favorit: var(--akzent-flaeche);         /* jeder Stern (Favorit, Bewertung): Farbe der gewählten Labels (RAD-59) */
+  --rh-verworfen: color-mix(in srgb, var(--led-rot) 16%, transparent);   /* verworfenes Stück im Schnitt */
+  /* Farbe der Aufnahme (RAD-151): kräftiges Rotorange; Rot bleibt für REC, die Aufnahmetaste, Läuft/Live und Fehler */
+  --rh-aufnahme: #ff5a00;
+  --rh-auf-rot: #fff;           /* Schrift auf roter Fläche (Marken "läuft" und "live" im Puffer, RAD-46) */
+  --rh-flaggen-rand: #000;
+  /* Schatten des Kopfs auf den Hauptbereich (RAD-71): deutlich, damit der Übergang klar ist */
+  --rh-kopf-schatten: 0 1px 0 rgb(0 0 0 / .55), 0 3px 6px rgb(0 0 0 / .45), 0 10px 24px rgb(0 0 0 / .5);                      /* feiner dunkler Rand der Flaggen im Kopf (RAD-71) */
+  --rh-lack-1: #2759a6; --rh-lack-2: #23804a; --rh-lack-3: #b3302c; --rh-lack-4: #7442b8; --rh-lack-5: #8d5229; /* Lackflächen der Senderlogos ohne Bild */
+  --rh-lack-6: #11807a; --rh-lack-7: #5f6b78; --rh-lack-8: #a0457a; --rh-lack-9: #3f6f8f; --rh-lack-10: #6b7a1f;
+}
+:root[data-theme="hell"] {
+  --rh-aufnahme: #e04800;
+  --rh-gelb-anteil: 44%;   /* Gelb als Schrift: im Hellen mit viel Textfarbe, damit es lesbar bleibt (RAD-136) */
+  --rh-logo: #1f5fa6;
+}
+
+/* ═══ Tasten der Kanzel ═══ (RAD-58, Entwurf mockups/radio-filter/tasten.html, abgenommen 22.11.2026): dunkel
+   Klavierlack Schwarz, hell Elfenbein. Jede Taste hat eine feste Symbolfarbe, die in keinem Zustand wechselt; den Zustand
+   zeigt nur das Tastenlicht (flach mit Glimmen). Schatten neutral dunkel, nie im Ton der Kappe. */
+:root {
+  --rh-taste-grund: #0b0d10;
+  --rh-taste-bild: linear-gradient(180deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / .05) 40%, rgb(255 255 255 / 0) 52%, rgb(255 255 255 / .03) 100%);
+  --rh-taste-ecke: 8px;
+  --rh-taste-schatten: inset 0 1px 0 rgb(255 255 255 / .22), 0 0 0 1px #000, 0 3px 6px rgb(0 0 0 / .55);
+  --rh-taste-gedrueckt: inset 0 1px 0 rgb(255 255 255 / .1), 0 0 0 1px #000, 0 1px 2px rgb(0 0 0 / .55), inset 0 3px 6px rgb(0 0 0 / .6);
+  --rh-taste-gesperrt-grund: #17191c;
+  --rh-taste-gesperrt-symbol: rgb(255 255 255 / .22);
+  --rh-taste-gesperrt-schatten: inset 0 2px 5px rgb(0 0 0 / .7), 0 0 0 1px rgb(0 0 0 / .6);
+  --rh-taste-symbol: #e9edf2;                  /* Zurück, Stopp, Vor und die Betriebstasten */
+  --rh-taste-symbol-gruen: #1f9e4a;            /* Abspielen: satt und dunkler */
+  --rh-taste-symbol-rot: #c8202a;              /* Aufnahme */
+  --rh-tastenlicht-rahmen: inset 0 0 0 1px rgb(0 0 0 / .4);
+}
+:root[data-theme="hell"] {
+  --rh-taste-grund: #e6dcc6;
+  --rh-taste-bild: linear-gradient(90deg, rgb(70 45 15 / .1), rgb(70 45 15 / 0) 22%, rgb(70 45 15 / 0) 78%, rgb(70 45 15 / .12)),
+    linear-gradient(180deg, #fffbf2 0%, #f1e8d5 30%, #e2d6bc 68%, #cdbd9c 100%);
+  --rh-taste-ecke: 5px;
+  --rh-taste-schatten: inset 0 1px 1px rgb(255 255 255 / .95), inset 0 -3px 4px rgb(90 60 20 / .28), 0 0 0 1px rgb(0 0 0 / .22),
+    0 2px 2px rgb(0 0 0 / .2), 0 5px 8px rgb(0 0 0 / .16), 0 10px 18px rgb(0 0 0 / .12);
+  --rh-taste-gedrueckt: inset 0 1px 1px rgb(255 255 255 / .7), inset 0 2px 5px rgb(90 60 20 / .35), 0 0 0 1px rgb(0 0 0 / .22),
+    0 1px 1px rgb(0 0 0 / .18), 0 2px 4px rgb(0 0 0 / .14), 0 4px 8px rgb(0 0 0 / .1);
+  --rh-taste-gesperrt-grund: #c9bea6;
+  --rh-taste-gesperrt-symbol: rgb(91 74 51 / .35);
+  --rh-taste-gesperrt-schatten: inset 0 2px 4px rgb(40 25 5 / .35), 0 0 0 1px rgb(60 40 10 / .25);
+  --rh-taste-symbol: #4f4030;
+  --rh-taste-symbol-gruen: #17763a;
+  --rh-taste-symbol-rot: #a5161e;
+  --rh-tastenlicht-rahmen: 0 0 0 1px #1d160d;  /* feiner dunkler Rahmen: das Licht hebt sich von der hellen Kappe ab */
+}
+
+/* ═══ Schriftstufe der alten Bereiche ═══ Radio, Aufnahmen, Podcasts, Einstellungen und die Telefonansichten
+   tragen bis zu ihrem Neubau (Etappen 3, 4 und 6) feste Pixel; sie wachsen mit der Stufe als Ganzes (zoom in
+   styles/bruecke.css), damit Texte, Knöpfe und Spalten im selben Verhältnis bleiben und nichts abschneidet. */
+:root, [data-schrift="mittel"] { --rh-alt-zoom: 1; }       /* Normal: wie bisher */
+[data-schrift="gross"] { --rh-alt-zoom: 1.12; }            /* Groß */
+[data-schrift="sehr-gross"] { --rh-alt-zoom: 1.25; }       /* Sehr groß: die kleinsten Texte (9 Pixel) werden 11 */

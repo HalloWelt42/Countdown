@@ -1,0 +1,27 @@
+/* Anordnung dieser Seite; Bild, Liste und Formular bringen ihre Gestaltung aus RadioHub mit (stil/) */
+html, body, #app { block-size: 100%; margin: 0; }
+body { background: #04060e; overflow: hidden; }
+.cd-seite { background: #04060e; backdrop-filter: none; }
+.cd-tasten { position: absolute; z-index: 1; inset-block-start: calc(16px + env(safe-area-inset-top)); inset-inline-end: calc(16px + env(safe-area-inset-right)); display: flex; gap: 10px; transition: opacity .6s; }
+.cd-tasten .rund, .cd-seite.er-ebene .cd-tasten :is(.er-ton, .er-voll) { position: static; inline-size: 44px; block-size: 44px; }
+.cd-fuss { position: absolute; z-index: 1; inset-block-end: calc(10px + env(safe-area-inset-bottom)); inset-inline: 0; display: flex; justify-content: center; gap: 6px; font-size: 14px; pointer-events: none; transition: opacity .6s; }
+.cd-fuss a { pointer-events: auto; display: inline-flex; align-items: center; gap: 7px; min-block-size: 32px; padding-inline: 8px; color: rgba(255, 255, 255, .5); text-decoration: none; }
+.cd-fuss a:hover, .cd-fuss a:focus-visible { color: #fff; }
+.cd-seite.ruht { cursor: none; }
+.cd-seite.ruht .cd-tasten { opacity: 0; }
+.cd-seite.ruht .cd-fuss { opacity: .55; }
+/* der Gruß am unteren Rand lässt der Fußzeile Platz */
+.er-ebene.cd-seite.mit-show.feiern .er-mitte { padding-block-end: max(8vh, 56px); }
+
+.cd-daneben { position: fixed; z-index: 410; inset: 0; border: 0; padding: 0; background: rgba(0, 0, 0, .35); cursor: default; }
+.cd-tafel { position: fixed; z-index: 420; inset-block: 0; inset-inline-end: 0; inline-size: min(800px, 100%); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain;
+  padding: calc(14px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) 18px;
+  display: grid; align-content: start; gap: 14px; color: var(--text); background-color: var(--hg); text-align: start; }
+/* Karten wie in den Einstellungen von RadioHub: schmale Leuchte neben der Beschriftung, alle Tasten gleich hoch */
+.cd-tafel > .rh-einst { grid-template: none / minmax(0, 1fr); gap: 14px; }
+.cd-tafel-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cd-tafel-kopf h1 { margin: 0; font-size: var(--gross); font-weight: 600; }
+.cd-tafel-kopf .rund { inline-size: 44px; block-size: 44px; }
+.cd-wahlen { display: grid; gap: 18px; }
+.cd-wahlen > .rh-schalter { justify-self: start; }
+.rh-band { --rh-band-unten: 60px; z-index: 430; }

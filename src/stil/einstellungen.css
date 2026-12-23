@@ -1,0 +1,315 @@
+/* Einstellungen > Radio (RAD-7, Teil 3b): Kopf mit Pfad und Reitern über dem Rollfeld mit Karten, Bestand, Regelzeile,
+   Vorschau, Zeilen der ausgeblendeten Sender, Länder. Übernommen aus dem abgenommenen Entwurf (mockups/radio-filter,
+   regeln.css und radio-bausteine.css) ohne Änderung der Formen; die Bereiche links bleiben bis zum Neubau der
+   Einstellungen (Etappe 6) die bisherigen. Nur Marken. */
+
+/* Rahmen (RAD-11, Entwurf einstellungen.html): links die Bereiche, die wie die Seitenleiste des Radios unter die
+   hineinragende Navigation reichen, rechts Kopf mit Pfad und Reitern über dem Rollfeld. Kein oberer Abstand am Rollfeld
+   (RAD-24); den Abstand bringt der Reiter selbst. */
+.rh-einst { min-height: 0; min-width: 0; display: grid; grid-template-columns: calc(var(--gross) * 14) minmax(0, 1fr); }
+.rh-einst-nav { min-height: 0; overflow-y: auto; overflow-x: clip; display: flex; flex-direction: column; gap: 4px;
+  margin-top: calc(-1 * var(--rh-ueberstand)); padding: calc(var(--rh-ueberstand) + 14px) 10px 14px;
+  background-color: var(--leiste); background-image: var(--rh-erhaben); box-shadow: var(--rh-kante); }
+.rh-einst-nav a { display: flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 0 12px; border-radius: var(--r2); text-decoration: none; color: var(--text-2); }
+.rh-einst-nav a i { inline-size: 20px; text-align: center; color: var(--text-3); }
+.rh-einst-nav a:hover { color: var(--text); background-color: var(--flaeche-2); }
+.rh-einst-nav a.aktiv { color: var(--text); font-weight: 600; background-color: var(--flaeche-2); background-image: var(--rh-erhaben); box-shadow: var(--rh-kante); }
+.rh-einst-nav a.aktiv i { color: var(--akzent); }
+.rh-einst-haupt { flex: 1; min-height: 0; min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); position: relative; }
+.rh-einst-kopf { padding: 12px var(--rh-rand) 0; display: grid; gap: 8px; }
+.rh-einst-rollt { min-height: 0; overflow-y: auto; overflow-x: clip; padding: 0 var(--rh-rand) 48px; }
+.rh-einst-fehler { margin: 18px 0 0; }
+@media (max-width: 1099px) {
+  .rh-einst { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .rh-einst-nav { flex-direction: row; flex-wrap: wrap; margin-top: 0; padding: 8px var(--rh-rand); overflow: visible; }
+  .rh-einst-nav a { min-block-size: 40px; padding: 0 10px; }
+}
+.rh-reiter { display: grid; gap: 18px; padding-top: 18px; max-inline-size: 1280px; }
+.rh-regeln, .rh-a-liste { display: grid; gap: 8px; }
+.rh-neu { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.rh-neu-eingabe { display: grid; gap: 14px; min-width: 0; }
+.rh-vorschau { position: sticky; top: 12px; }
+.rh-a-werkzeug, .rh-l-werkzeug { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 12px; }
+.rh-a-werkzeug .suche, .rh-l-werkzeug .suche { flex: 1 1 260px; }
+.rh-seiten { justify-content: flex-end; padding-top: 14px; }
+.rh-laender { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--gross) * 15)), 1fr)); gap: 4px 12px; }
+@media (max-width: 1099px) {
+  .rh-neu { grid-template-columns: minmax(0, 1fr); }
+  /* nicht static: die Schrauben des Geräts sitzen absolut in ihm */
+  .rh-vorschau { position: relative; top: 0; }
+}
+@media (max-width: 760px) {
+  .rh-karte { padding: 4px 12px 14px; }
+  .rh-vorschau-zahl { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ═══ Einstellungen: Bestand, Regelzeile, Vorschau, ausgeblendete Sender ═══ */
+.rh-pfad { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: var(--klein); color: var(--text-3); }
+.rh-pfad i { font-size: .75em; }
+.rh-einst-kopf .reiterleiste { padding: 0 0 8px; border-bottom: 0; box-shadow: none; }
+.rh-einst-kopf .reiterleiste button { min-block-size: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: var(--r2); cursor: pointer; }
+/* Kennzahlen als Text statt Ziffernanzeigen (Entwurf 03): Zahl groß in der Farbe ihrer Bedeutung, Etikett darunter */
+.rh-kennzahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--klein) * 11), 1fr)); gap: 10px; margin: 0 0 18px; }
+.rh-kennzahlen > div { display: flex; flex-direction: column-reverse; gap: 2px; padding: 12px 16px; border-radius: var(--r2); background-color: var(--mulde); box-shadow: var(--rh-mulde); min-width: 0; }
+.rh-kennzahlen dt { font-size: var(--klein); color: var(--text-3); }
+.rh-kennzahlen dd { margin: 0; font-family: var(--schrift-zahl); font-size: calc(var(--titel) * 1.3); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.rh-kennzahlen .text { color: var(--text); }
+.rh-kennzahlen .gruen { color: var(--led-gruen); }
+.rh-kennzahlen .bernstein { color: var(--led-bernstein); }
+.rh-kennzahlen .rot { color: var(--led-rot); }
+.rh-karte { max-width: none; margin: 0; padding: 4px 18px 18px; min-width: 0; }
+.rh-karte-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 12px 0; }
+.rh-karte-kopf h2 { margin: 0; font-size: var(--titel); display: flex; align-items: center; gap: 10px; }
+.rh-karte-kopf h2 i { color: var(--akzent); }
+.rh-karte .hinweis-band { margin: 0 0 14px; }
+
+.rh-regel { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto auto; grid-template-areas: "art text zahl schalter weg"; gap: 4px 14px; align-items: center;
+  padding: 10px 12px; border-radius: var(--rh-ecke-zeile); background-color: var(--flaeche-2); background-image: var(--rh-erhaben); box-shadow: var(--rh-kante); }
+.rh-regel.aus { opacity: .72; }
+.rh-regel.neu { box-shadow: 0 0 0 2px var(--led-gelb), 0 0 calc(14px * var(--ak-leuchten)) color-mix(in srgb, var(--led-gelb) 30%, transparent); }
+.rh-regel-art { grid-area: art; inline-size: 44px; block-size: 44px; border-radius: var(--r2); display: grid; place-items: center; color: var(--akzent); background-color: var(--mulde); box-shadow: var(--rh-mulde); }
+.rh-regel-text { grid-area: text; min-width: 0; }
+.rh-regel-text b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.rh-regel-text span { display: block; font-size: var(--klein); color: var(--text-3); }
+.rh-regel-zahl { grid-area: zahl; text-align: right; font-size: var(--klein); color: var(--text-2); white-space: nowrap; }
+.rh-regel-zahl b { display: block; font-family: var(--schrift-zahl); font-size: var(--gross); color: var(--text); }
+.rh-regel .rh-schalter { grid-area: schalter; }
+.rh-regel > .knopf { grid-area: weg; block-size: var(--e-hoehe); }
+.rh-regel .rueckfrage { grid-column: 1 / -1; margin: 6px 0 0; }
+.rh-regel .rueckfrage .aktionen .knopf { block-size: var(--e-hoehe); }
+/* nach der Breite der Karte statt des Fensters: neben den Bereichen der Einstellungen ist sie schon bei 900 Pixeln schmal */
+.rh-karte { container: karte / inline-size; }
+@container karte (max-width: 46em) {
+  .rh-regel { grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: "art text text" "zahl schalter weg"; }
+  .rh-regel-zahl { text-align: left; }
+  .rh-regel-zahl b { display: inline; margin-right: 6px; }
+}
+
+.rh-arten { display: flex; flex-wrap: wrap; gap: 3px; }
+.rh-arten button { min-block-size: var(--rh-taste-klein); display: inline-flex; align-items: center; gap: 8px; }
+.rh-neu .suche { inline-size: 100%; block-size: var(--e-hoehe); font-size: var(--gross); }
+.rh-neu .suche input { font-size: max(17px, var(--gross)); }
+.rh-treffer { display: grid; gap: 4px; margin-top: 8px; }
+.rh-treffer button { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; text-align: left; min-block-size: 46px; padding: 6px 12px;
+  border: 0; border-radius: var(--r2); cursor: pointer; color: var(--text); background-color: var(--flaeche); box-shadow: var(--rh-kante); }
+.rh-treffer button:hover { background-color: var(--flaeche-2); }
+.rh-treffer button.aktiv { box-shadow: 0 0 0 2px var(--akzent-flaeche); }
+.rh-treffer b { font-weight: 600; }
+.rh-treffer .rh-zahl { font-size: var(--klein); color: var(--text-2); }
+.rh-treffer .fav { font-size: var(--marke); color: var(--warn); white-space: nowrap; }
+.rh-treffer .fav.null { color: var(--text-3); }
+.rh-neu-feld-hilfe { margin: 6px 0 0; font-size: var(--klein); color: var(--text-3); }
+.rh-neu ak-schieber, .rh-neu ak-wahl { --ak-zelle: 100%; }
+.rh-neu .rh-chips-wahl .chip.wahl { min-block-size: var(--rh-taste-klein); }
+
+.rh-vorschau { display: grid; gap: 12px; padding: 16px 18px; border-radius: var(--r2); background-color: var(--mulde); box-shadow: var(--rh-mulde); }
+.rh-vorschau-kopf { display: flex; align-items: baseline; gap: 10px; }
+.rh-vorschau-stand { margin-left: auto; font-size: var(--marke); letter-spacing: .04em; color: var(--text-3); }   /* Stand der Vorschau als Wort (RAD-64: ohne runde Leuchte) */
+.rh-vorschau-zahl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
+.rh-vorschau-wert { font-family: var(--schrift-zahl); font-size: calc(var(--titel) * 1.3); font-weight: 600; color: var(--led-bernstein); font-variant-numeric: tabular-nums; }
+.rh-vorschau-zahl span { font-size: var(--gross); color: var(--text); line-height: 1.35; }
+.rh-vorschau-fav { display: flex; gap: 10px; align-items: start; font-size: var(--klein); color: var(--text); min-block-size: 24px; }
+.rh-vorschau-beispiele { font-size: var(--klein); color: var(--text-2); display: grid; gap: 2px; }
+.rh-vorschau-beispiele b { color: var(--text); font-weight: 600; }
+.rh-vorschau-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.rh-vorschau-knoepfe .knopf { block-size: var(--e-hoehe); }
+
+.rh-a-werkzeug .suche, .rh-l-werkzeug .suche { block-size: var(--e-hoehe); font-size: var(--gross); }
+.rh-a-werkzeug .suche input, .rh-l-werkzeug .suche input { font-size: max(17px, var(--gross)); }
+.rh-a-werkzeug .auswahl-knopf { block-size: var(--e-hoehe); }
+.rh-a-zeile { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 15em) calc(var(--klein) * 5) calc(var(--klein) * 8.5); grid-template-areas: "logo name grund stimmen frei"; gap: 6px 14px;
+  align-items: center; padding: 8px 10px; border-radius: var(--r2); background-color: var(--flaeche-2); box-shadow: var(--rh-kante); }
+.rh-a-zeile .rh-logo-bild { grid-area: logo; }
+.rh-a-zeile .name { grid-area: name; min-width: 0; }
+.rh-a-zeile .name b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.rh-a-zeile .grund { grid-area: grund; display: flex; gap: 8px; align-items: center; font-size: var(--klein); color: var(--text-2); min-width: 0; }
+.rh-a-zeile .grund i { color: var(--led-bernstein); }
+.rh-a-zeile .stimmen { grid-area: stimmen; text-align: right; font-family: var(--schrift-zahl); font-size: var(--klein); color: var(--text-3); }
+.rh-a-zeile .knopf { grid-area: frei; block-size: var(--rh-taste-klein); justify-content: center; }
+.rh-a-zeile.frei { opacity: .7; }
+@container karte (max-width: 46em) { .rh-a-zeile { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "logo name stimmen" "grund grund frei"; } }
+.rh-seiten .knopf { block-size: var(--e-hoehe); }
+
+/* ═══ Was die App über den Entwurf hinaus braucht ═══ */
+.rh-einst-kopf .reiterleiste button.aktiv { color: var(--akzent); }
+.rh-gewaehlt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rh-gewaehlt .chip { min-block-size: 36px; padding: 0 4px 0 12px; }
+.rh-gewaehlt .chip button { inline-size: 30px; block-size: 30px; display: grid; place-items: center; }
+.rh-regel .rueckfrage { flex-wrap: wrap; }
+.rh-schalter-zeile { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; padding: 10px 0; box-shadow: 0 -1px 0 var(--rand); }
+.rh-schalter-zeile:first-of-type { box-shadow: none; }
+.rh-schalter-zeile b { display: block; font-weight: 600; }
+.rh-schalter-zeile span { display: block; font-size: var(--klein); color: var(--text-3); }
+.rh-schalter-zeile ak-schieber { --ak-zelle: 100%; grid-column: 1 / -1; }
+.rh-auftrag { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--r2); background-color: var(--mulde); box-shadow: var(--rh-mulde); font-size: var(--klein); }
+.rh-auftrag .balken { block-size: 8px; }
+.rh-auftrag-zeile { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; }
+.rh-karte .rh-werte { margin-bottom: 14px; }
+.rh-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rh-knoepfe .knopf { block-size: var(--rh-taste-klein); }
+.rh-a-zeile .rh-a-knoepfe { grid-area: frei; display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.rh-a-zeile .rh-a-knoepfe .knopf { grid-area: auto; }
+.rh-a-zeile .grund span { min-width: 0; overflow-wrap: anywhere; }
+
+
+/* ═══ RAD-11: Zeile einer Einstellung, Leiste Speichern, Sonderteile (aus dem Entwurf einstellungen.css) ═══ */
+/* Raster der Zeile (RAD-182, Entwurf 03, Nutzer 18.12.2026: "gute grafik aber chaotische anordnung", "ungleiche buttons",
+   "uneinheitliche button und feldhöhen"): auf jeder Seite drei feste Spalten, Name mit Beschreibung | Geltung | Bedienteil.
+   Das Bedienteil ist immer gleich breit und gleich hoch und füllt seine Spalte; der Name steht auf Höhe des Bedienteils, die
+   Beschreibung direkt darunter. Alle Teile (Zeile, Bausteine, Werbung ...) nutzen dieselbe Gliederung rh-e-beschreibung >
+   rh-e-name, darum ordnet sie hier eine Stelle: beide Hüllen geben ihre Kinder ans Raster ab (display: contents). */
+.rh-einst { --e-geltung: calc(var(--klein) * 11.2); --e-wert: calc(var(--klein) * 26.7); --e-hoehe: var(--knopf-hoehe, 42px); }
+.rh-e-zeilen { display: grid; }
+.rh-e-zeile { display: grid; grid-template-columns: minmax(0, 1fr) var(--e-geltung) var(--e-wert); grid-template-rows: var(--e-hoehe) auto;
+  gap: 4px 20px; align-items: start; padding: 16px 0; box-shadow: 0 -1px 0 var(--rand); }
+.rh-e-zeile:first-child { box-shadow: none; padding-top: 4px; }
+.rh-e-zeilen + .rh-e-zeile { box-shadow: 0 -1px 0 var(--rand); padding-top: 16px; }
+.rh-e-zeile.fest .rh-e-wert { opacity: .6; pointer-events: none; }
+.rh-e-beschreibung, .rh-e-name { display: contents; }
+.rh-e-name > b { grid-area: 1 / 1; align-self: center; min-width: 0; font-weight: 600; }
+.rh-e-name > .rh-geaendert-punkt { grid-area: 1 / 1; align-self: center; justify-self: start; translate: -14px 0; }
+.rh-e-name > .rh-geltung { grid-area: 1 / 2; align-self: center; justify-self: start; }
+.rh-e-beschreibung > p { grid-area: 2 / 1 / 3 / 3; margin: 0; color: var(--text-2); font-size: var(--klein); max-inline-size: 70ch; }
+.rh-e-pruefung { color: var(--text-3); }
+.rh-e-wert { grid-area: 1 / 3 / 3 / 4; display: grid; grid-auto-rows: min-content; gap: 8px; min-width: 0; }
+.rh-e-wert > * { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; block-size: var(--e-hoehe); margin: 0; }
+.rh-e-wert > :is(.rh-e-liste, .rueckfrage) { block-size: auto; }
+/* jedes Bedienteil füllt die Spalte: Segmente mit gleich breiten Teilen, Auswahl, Knöpfe, Adressfeld */
+.rh-e-wert > .segment { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: stretch; }
+.rh-e-wert > .segment button { justify-content: center; min-inline-size: 0; padding-inline: 4px; }
+.rh-e-wert > .auswahl > .auswahl-knopf { inline-size: 100%; block-size: 100%; justify-content: space-between; }
+.rh-e-wert > .knopf { justify-content: center; }
+/* Schieber: der Wert steht rechts neben dem Balken statt darüber, so bleibt er so hoch wie alle Bedienteile; den Namen
+   trägt schon die Zeile, im Schieber nur für Vorleser */
+.rh-e-wert ak-schieber { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--klein) * 5.6); align-items: center; gap: 12px; }
+.rh-e-wert ak-schieber .ak-schieber-kopf { order: 2; justify-content: flex-end; margin: 0; }
+.rh-e-wert ak-schieber .ak-schieber-feld { order: 1; }
+.rh-e-wert ak-schieber .ak-dreh-name { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rh-e-wert ak-taster[art="flach"] { display: grid; }
+.rh-e-wert ak-taster[art="flach"] .ak-taster-knopf { inline-size: 100%; }
+/* schmale Karte: Name und Geltung in einer Zeile, Beschreibung, darunter das Bedienteil über die ganze Breite */
+@container karte (max-width: 46em) {
+  .rh-e-zeile { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto; }
+  .rh-e-name > b { align-self: center; }
+  .rh-e-beschreibung > p { grid-area: 2 / 1 / 3 / -1; }
+  .rh-e-wert { grid-area: 3 / 1 / 4 / -1; margin-top: 6px; }
+}
+.rh-geaendert-punkt { inline-size: 8px; block-size: 8px; border-radius: 50%; background-color: var(--akzent); flex: none;
+  box-shadow: 0 0 calc(8px * var(--ak-leuchten)) var(--akzent-flaeche); }
+.rh-geltung { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: var(--marke);
+  letter-spacing: .04em; text-transform: uppercase; font-weight: 600; color: var(--text-3); background-color: var(--mulde); box-shadow: var(--rh-mulde); white-space: nowrap; }
+.rh-geltung.alle i { color: var(--led-blau); }
+.rh-geltung.geraet i { color: var(--gut); }
+.rh-e-text-wert { position: relative; display: block; }
+.rh-e-text-wert > .rh-e-eingabe, .rh-e-neu > .rh-e-eingabe { inline-size: 100%; block-size: var(--e-hoehe, 42px); box-sizing: border-box; }
+.rh-e-eingabe { flex: 1; min-width: 0; }
+.rh-e-eingabe input { text-overflow: ellipsis; }
+/* "Vorgabe" sitzt als Symbol im Feld, so bleibt jedes Adressfeld gleich breit */
+.rh-e-vorgabe { position: absolute; inset-block: 4px; right: 4px; padding: 0 10px; min-block-size: 0; block-size: auto; }
+:is(.rh-e-text-wert, .rh-e-neu):has(> .rh-e-vorgabe) input { padding-right: 44px; }
+.rh-e-eingabe input { font-family: var(--schrift-zahl); }
+.rh-e-liste { display: grid; gap: 6px; inline-size: 100%; }
+.rh-e-listeneintrag { display: flex; align-items: center; gap: 10px; block-size: var(--e-hoehe, 42px); box-sizing: border-box; padding: 0 4px 0 14px;
+  border-radius: var(--r2); background-color: var(--mulde); box-shadow: var(--rh-mulde); font-family: var(--schrift-zahl); font-size: var(--klein); }
+.rh-e-listeneintrag span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rh-e-neu { position: relative; display: block; }
+.rh-e-neu-zeile { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.rh-e-neu-zeile { margin-top: 14px; }
+.rh-e-neu-zeile .rh-e-eingabe { flex: 1 1 260px; }
+.rh-uhr { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 4px; font-family: var(--schrift-zahl); }
+.rh-uhr > .auswahl, .rh-uhr > .auswahl > .auswahl-knopf { inline-size: 100%; block-size: var(--e-hoehe, 42px); justify-content: space-between; }
+.rh-zeitraum { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; color: var(--text-3); }
+/* Stufe in einer Zeile der Einstellungen: dieselbe Wahl wie in der Tafel Darstellung, kleiner und größer quadratisch und so
+   hoch wie der Wert dazwischen (RAD-182) */
+.rh-e-wert .rh-schrift-wahl { display: grid; grid-template-columns: var(--e-hoehe) minmax(0, 1fr) var(--e-hoehe); }
+.rh-e-wert .rh-schrift-wahl > :is(.knopf, output) { block-size: var(--e-hoehe); min-block-size: 0; box-sizing: border-box; padding-block: 0; display: grid; place-items: center; }
+.rh-e-zeilenknoepfe { display: inline-flex; gap: 6px; }
+.rh-speichern { position: absolute; left: var(--rh-rand); right: var(--rh-rand); bottom: 14px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 10px 14px; padding: 10px 14px; border-radius: var(--r3, 14px); background-color: var(--leiste); background-image: var(--rh-erhaben); box-shadow: var(--rh-kante); }
+.rh-speichern > span:nth-child(2) { flex: 1 1 240px; min-width: 0; font-size: var(--klein); color: var(--text-2); }
+.rh-speichern b { color: var(--text); }
+.rh-einst-haupt:has(.rh-speichern) .rh-einst-rollt { padding-bottom: 110px; }
+/* Listen aus Regelzeilen mit festen Spalten, damit Zahl, Aktion und Entfernen über alle Zeilen fluchten */
+@media (min-width: 761px) {
+  .rh-regeln.rh-feste .rh-regel { grid-template-columns: 44px minmax(0, 1fr) calc(var(--klein) * 6) var(--aktion) var(--weg); }   /* ohne die frühere Spalte der Leuchte (RAD-64) */
+}
+@media (max-width: 760px) {
+  .rh-regeln.rh-feste .rh-regel { grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: "art text text" ". zahl zahl" "schalter schalter weg"; }
+}
+.rh-regeln.rh-feste .rh-regel > .rh-regel-aktion { grid-area: schalter; justify-self: stretch; justify-content: center; }
+/* Löschen steht rechts außen (Klasse rh-regel-weg, nicht über die Farbe des Knopfs, RAD-70) */
+.rh-regeln.rh-feste .rh-regel > .rh-regel-weg, .rh-regeln.rh-feste .rh-regel > .rh-e-zeilenknoepfe, .rh-regeln.rh-feste .rh-regel > .rh-geltung { grid-area: weg; justify-self: end; }
+.rh-regel > .rueckfrage, .rh-regel > .rh-e-gesperrt { grid-column: 1 / -1; margin: 6px 0 0; }
+.rh-regel-text .rh-ordner-eingabe input { inline-size: 100%; }
+.rh-tasten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--gross) * 20)), 1fr)); gap: 18px 28px; }
+.rh-tasten h3 { margin: 0 0 8px; font-size: var(--marke); text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); }
+.rh-tasten dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; margin: 0; align-items: center; }
+.rh-tasten dt { display: flex; gap: 6px; }
+.rh-tasten dd { margin: 0; color: var(--text-2); font-size: var(--klein); }
+.rh-tasten kbd { display: inline-block; min-inline-size: 30px; padding: 3px 8px; border-radius: 6px; text-align: center; font-family: var(--schrift-zahl); font-size: var(--klein);
+  color: var(--text); background-color: var(--flaeche-2); background-image: var(--rh-erhaben); box-shadow: var(--rh-kante); }
+.rh-md { color: var(--text-2); max-inline-size: 80ch; }
+.rh-md.gekuerzt { max-block-size: calc(var(--gross) * 1.5 * 6); overflow: hidden; mask-image: linear-gradient(to bottom, var(--text) 60%, transparent); }
+.rh-md + .rh-mehr { margin: 6px 0 0 -10px; }
+.rh-pfadwert { justify-self: start; padding: 6px 12px; border-radius: var(--r2); font-family: var(--schrift-zahl); background-color: var(--mulde); box-shadow: var(--rh-mulde); overflow-wrap: anywhere; }
+/* Sprachbausteine: Stand als Text und die Taste, zwei gleiche Hälften der Spalte */
+.rh-e-wert.rh-bausteine { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.rh-bausteine-stand { display: flex; align-items: center; gap: 6px; color: var(--text-2); }
+.rh-bausteine-stand b { color: var(--text); font-family: var(--schrift-zahl); }
+.rh-ort { display: grid; gap: 14px; }
+.rh-ort-suche { display: flex; flex-wrap: wrap; gap: 10px; }
+.rh-ort-suche .suche { flex: 1 1 260px; }
+.rh-ort-treffer { display: grid; gap: 6px; }
+.rh-ort-treffer button { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 10px 14px; border: 0; border-radius: var(--r2);
+  text-align: left; font: inherit; color: var(--text-2); background-color: var(--mulde); box-shadow: var(--rh-mulde); cursor: pointer; }
+.rh-ort-treffer button b { color: var(--text); }
+.rh-ort-treffer button.aktiv { box-shadow: var(--rh-mulde), inset 0 0 0 2px var(--akzent); }
+.rh-ort-felder { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.rh-ort-felder label { display: grid; gap: 6px; }
+.rh-ablage { display: grid; grid-template-columns: minmax(0, 1fr) var(--e-geltung) var(--e-wert); gap: 8px 20px; align-items: center; }
+.rh-ablage > .rh-pfadwert { grid-column: 1; }
+.rh-ablage > :is(.rh-bestand, .rh-belegung) { grid-column: 3; }
+.rh-ablage > :not(.rh-pfadwert, .rh-bestand, .rh-belegung) { grid-column: 1 / -1; }
+.rh-bestand { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 20px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.rh-bestand > :nth-child(even) { text-align: right; }
+.rh-bestand b { color: var(--text); font-weight: 600; }
+@container karte (max-width: 46em) {
+  .rh-ablage { grid-template-columns: minmax(0, 1fr); }
+  .rh-ablage > *, .rh-ablage > :is(.rh-pfadwert, .rh-bestand, .rh-belegung) { grid-column: 1; }
+}
+.rh-belegung { block-size: 10px; border-radius: 5px; background-color: var(--mulde); box-shadow: var(--rh-mulde); overflow: hidden; }
+.rh-belegung span { display: block; block-size: 100%; background-color: var(--led-gruen); }
+@media (max-width: 760px) {
+  .rh-ort-felder { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .rh-ort-felder label:first-child { grid-column: 1 / -1; }
+}
+
+/* ═══ RAD-128: Werbefilter (Spots anhören und entscheiden, Lernlauf) ═══ */
+.rh-spots, .rh-laufend, .rh-laufend + .rh-werte { margin-top: 12px; }
+/* Liste mit eigener Höhe, lädt beim Rollen nach */
+.rh-rollfeld { max-block-size: min(58vh, calc(var(--klein) * 34)); overflow-y: auto; overscroll-behavior: contain; padding: 1px 6px 1px 1px; margin-inline-start: -1px; }
+.rh-rollfeld .nl .knopf.still { display: none; }      /* lädt von selbst */
+.rh-a-zeile.rh-spot { grid-template-columns: auto minmax(0, 1fr) minmax(0, 13em) calc(var(--klein) * 6) calc(var(--klein) * 16.5); }
+.rh-spot .rund { grid-area: logo; }
+.rh-spot-text { display: block; color: var(--text-2); font-size: var(--klein); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rh-spot .rh-a-knoepfe { flex-wrap: nowrap; }
+@container karte (max-width: 46em) {
+  .rh-a-zeile.rh-spot { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "logo name stimmen" "grund grund frei"; }
+  .rh-spot-text { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+}
+
+/* Messmodus (RAD-143): mitgeschriebene Tage mit Bericht */
+.rh-messung { display: grid; gap: 8px; margin-top: 10px; }
+.rh-messung-zeile { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 14px; align-items: center; }
+.rh-messung-bericht { display: grid; gap: 4px; max-block-size: calc(var(--gross) * 18); overflow-y: auto; padding: 10px 12px; border-radius: var(--r2); background-color: var(--mulde); box-shadow: var(--rh-mulde); font-size: var(--klein); }
+.rh-messung-bericht p { margin: 0; overflow-wrap: anywhere; }
+.rh-messung > .knopf { justify-self: start; }
+@media (max-width: 700px) { .rh-messung-zeile { grid-template-columns: minmax(0, 1fr); } }
+
+/* Schalter mit Licht in den Einstellungen und am Telefon (RAD-198): die Leuchte sitzt schmal neben der Beschriftung statt
+   oben darauf, die Taste ist so hoch wie jeder Knopf daneben. Die hohe Taste mit dem Licht oben gehört zum Radio am Rechner */
+.rh-telefon { --rh-schalter-hoehe: 40px; }
+:is(.rh-einst, .rh-telefon) ak-taster[art="flach"] .ak-taster-knopf { display: flex; flex-direction: row; justify-content: center; gap: 9px; min-inline-size: 0;
+  block-size: var(--rh-schalter-hoehe, var(--knopf-hoehe)); min-block-size: 0; }
+.rh-einst ak-taster[art="flach"]:not(.rh-e-wert *) .ak-taster-knopf { min-inline-size: 88px; }
+:is(.rh-einst, .rh-telefon) ak-taster[art="flach"] .ak-taster-streifen { flex: none; inline-size: 3px; block-size: 16px; }

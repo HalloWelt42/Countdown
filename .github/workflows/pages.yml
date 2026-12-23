@@ -1,0 +1,54 @@
+# Seite auf GitHub Pages: bei jedem Push auf main Tests, Typprüfung, Bau und Auslieferung
+name: Seite
+
+on:
+  push:
+    branches: [main]
+  # täglich, damit die Zahl der Sterne stimmt
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # der Appkern kommt als Git-Abhängigkeit (Lockfile: git+ssh); ohne SSH-Schlüssel über https holen
+      - run: git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      # ohne Antwort fehlt auf der Seite nur die Zahl
+      - run: |
+          mkdir -p public/daten
+          gh api "repos/$GITHUB_REPOSITORY" --jq '{sterne: .stargazers_count}' > public/daten/sterne.json || rm -f public/daten/sterne.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  ausliefern:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4

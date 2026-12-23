@@ -1,0 +1,168 @@
+/* Bausteine der Schale des Radios: Formen der Teile, die nur das Radio hat (Kopf mit Schriftzug,
+   Pillen-Navigation, Status, Darstellung, Meldung). Übernommen aus dem abgenommenen Entwurf
+   (mockups/radio-filter/radio-bausteine.css, RAD-3), Abschnitte Kopf und Rückgängig-Band; die übrigen Bausteine des
+   Entwurfs kommen mit ihren Bereichen (Etappen 3 und 4). Nur Marken: --rh-* (radio-marken.css und die Vorlage), die
+   Marken des Appkerns (--text, --flaeche, --akzent ...) und der Instrumente (--ak-*, --led-*). Das Tastenlicht der
+   Navigation ist die Leuchte art="schlitz" der Instrumente des Appkerns. */
+
+html, body { height: 100%; overflow: hidden; }
+.rh-band[hidden] { display: none; }
+.rh-still { color: var(--text-3); font-size: var(--klein); }
+
+/* ═══ Kopf: Schriftzug, Navigation, Status, Darstellung ═══ */
+.rh-kopf { position: relative; z-index: 5; background-color: var(--leiste); background-image: var(--rh-leiste-bild); box-shadow: var(--rh-kante), var(--rh-kopf-schatten); }
+.rh-marke { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-decoration: none; }
+.rh-marke-zeile { display: flex; align-items: center; gap: 10px; }
+.rh-logo { font-family: var(--rh-schrift-logo); font-weight: 900; font-size: calc(var(--appname) + 7px); letter-spacing: .07em; line-height: 1.05; color: var(--rh-logo);
+  text-shadow: var(--rh-logo-schein); white-space: nowrap; text-decoration: none; }
+/* Glanzlauf über den Schriftzug (RAD-71, wie früher): alle 7 Sekunden leuchten die Buchstaben nacheinander kurz auf, als
+   führe eine helle Lichtquelle schnell darüber; nur im Dunkeln, bei reduzierter Bewegung nicht */
+.rh-logo-zeichen { display: inline-block; }
+:root[data-theme="dunkel"] .rh-logo-zeichen { animation: rh-logoglanz 7s ease-in-out infinite; animation-delay: calc(var(--i) * .15s); }
+@keyframes rh-logoglanz {
+  0%, 8.6%, 100% { text-shadow: var(--rh-logo-schein); }   /* sonst der gewohnte Schein des Schriftzugs */
+  3.4% { text-shadow: 0 0 8px color-mix(in srgb, var(--rh-logo) 90%, transparent), 0 0 20px color-mix(in srgb, var(--rh-logo) 50%, transparent),
+    0 0 40px color-mix(in srgb, var(--rh-logo) 30%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { :root[data-theme="dunkel"] .rh-logo-zeichen { animation: none; } }
+/* Zeichen der Ausgabe neben dem Schriftzug: Schrift wie RadioHub, 3D-Prägung aus gestaffelten Schatten; PRO in Gold
+   (Marken --rh-gold-*), BASIC in Silber (--rh-silber-*), das in der Webversion auf den Quellcode der PRO verweist. Ein
+   Glanz zieht beim Zeigen darüber. */
+.rh-pro, .rh-basic { position: relative; display: inline-block; font-family: var(--rh-schrift-logo); font-weight: 900; font-size: calc(var(--appname) + 1px);
+  letter-spacing: .06em; line-height: 1; text-decoration: none; white-space: nowrap; padding: 2px 1px 4px;
+  background-image: var(--rh-gold-glanz), var(--rh-gold-flaeche); background-size: 250% 100%, 100% 100%; background-position: 120% 0, 0 0;
+  background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(1px 1px 0 var(--rh-gold-kante-1)) drop-shadow(1px 1px 0 var(--rh-gold-kante-2)) drop-shadow(1px 1px 0 var(--rh-gold-kante-3))
+          drop-shadow(1px 3px 3px var(--rh-gold-schatten));
+  transition: background-position .9s ease; }
+.rh-basic { background-image: var(--rh-gold-glanz), var(--rh-silber-flaeche);
+  filter: drop-shadow(1px 1px 0 var(--rh-silber-kante-1)) drop-shadow(1px 1px 0 var(--rh-silber-kante-2)) drop-shadow(1px 1px 0 var(--rh-silber-kante-3))
+          drop-shadow(1px 3px 3px var(--rh-silber-schatten)); }
+a:is(.rh-pro, .rh-basic):hover, a:is(.rh-pro, .rh-basic):focus-visible { background-position: -30% 0, 0 0; }
+a:is(.rh-pro, .rh-basic):focus-visible { outline: 1px solid var(--ak-fokus-rand); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .rh-pro, .rh-basic { transition: none; } }
+.rh-unterzeile { font-family: var(--schrift-zahl); font-size: var(--marke); letter-spacing: .32em; text-transform: uppercase; white-space: nowrap; color: var(--text-3); }
+:root[data-theme="dunkel"] .rh-unterzeile { -webkit-text-fill-color: transparent; background: var(--rh-regenbogen); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; animation: rh-farblauf 30s linear infinite; }
+/* Lauflicht der Unterzeile (RAD-71): die Farben wandern langsam und unauffällig nach links, eine Runde in 30 Sekunden */
+@keyframes rh-farblauf { from { background-position: 0% center; } to { background-position: -200% center; } }
+@media (prefers-reduced-motion: reduce) { :root[data-theme="dunkel"] .rh-unterzeile { animation: none; } }
+
+/* Navigation: Pillenleiste als Gerät, ragt in den Inhalt; gewählter Bereich erhaben mit leuchtender Schrift */
+.rh-nav { padding: 6px; border-radius: var(--rh-pille); min-width: 0; max-inline-size: 100%;
+  background-color: var(--rh-geraet); background-image: var(--rh-geraet-bild); box-shadow: var(--rh-geraet-kante), var(--rh-geraet-schatten); }
+.rh-nav-schiene { display: flex; gap: 4px; padding: 4px; border-radius: var(--rh-pille); background-color: var(--rh-nav-schiene); box-shadow: var(--rh-mulde); }
+.rh-nav-knopf { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-block-size: var(--rh-taste-klein); padding: 0 18px; border: 0;
+  border-radius: var(--rh-pille); cursor: pointer; text-decoration: none; font-size: var(--klein); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  color: var(--rh-nav-tinte); background: transparent; transition: color var(--schnell), background-color var(--schnell); --ak-schlitz-oben: 4px; }
+.rh-nav-knopf:hover { color: var(--rh-nav-tinte-an); }
+.rh-nav-knopf[aria-current="page"] { color: var(--rh-nav-tinte-aktiv); background-color: var(--rh-nav-an); background-image: var(--rh-erhaben); box-shadow: var(--rh-nav-an-schatten);
+  text-shadow: 0 0 calc(10px * var(--ak-leuchten)) color-mix(in srgb, var(--akzent-flaeche) 60%, transparent); }
+.rh-nav-knopf:focus-visible { outline: 1px solid var(--ak-fokus-rand); outline-offset: 3px; }
+.rh-nav-knopf i { display: none; }
+/* nur Symbol (Einstellungen, RAD-181): die Leiste bleibt mit mehr Bereichen schmal */
+.rh-nav-knopf.nur-symbol i { display: inline; }
+.rh-nav-knopf.nur-symbol { padding-inline: 14px; }
+
+/* Bedienung rechts im Kopf (RAD-71): Gruppen gewöhnlicher Knöpfe; gewählt trägt die Akzentfarbe wie ein offener Aufklapper */
+.rh-kopf-bedienung { display: flex; align-items: center; gap: 14px; }
+.rh-kopf-bedienung .rund { inline-size: var(--rh-taste-klein); block-size: var(--rh-taste-klein); }
+/* Geräte (RAD-18): Zahl der anderen Geräte am Knopf; blinkt ruhig, solange woanders etwas spielt; Feld darunter */
+.rh-geraete { position: relative; }
+.rh-geraete-knopf { position: relative; }
+.rh-geraete-zahl { position: absolute; inset-block-start: -4px; inset-inline-end: -4px; min-inline-size: 18px; block-size: 18px; padding: 0 4px;
+  border-radius: 9px; background: var(--akzent-flaeche); color: var(--auf-akzent); font: 700 11px/18px var(--schrift-zahl, inherit); text-align: center; }
+.rh-geraete-knopf.blinkt > i { color: var(--akzent); }
+.rh-geraete-knopf.blinkt > :is(i, .rh-geraete-zahl) { animation: rh-geraete-blinken 1.4s steps(1, end) infinite; }
+@keyframes rh-geraete-blinken { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .rh-geraete-knopf.blinkt > :is(i, .rh-geraete-zahl) { animation: none; } }
+.rh-geraete-feld { position: absolute; inset-block-start: calc(100% + 8px); inset-inline-end: 0; z-index: 60; }
+.rh-flagge { inline-size: calc(var(--gross) * 1.35); block-size: calc(var(--gross) * .8); border-radius: 3px; box-shadow: 0 0 0 1px var(--rh-flaggen-rand); }
+.rh-sprachwahl { display: inline-flex; align-items: center; gap: 10px; }   /* Flagge und Name der Sprache (RAD-90) */
+/* Sprachwahl als Aufklappliste mit Flaggen (RAD-99): im Kopf rechtsbündig unter dem Flaggenknopf, am Telefon über die
+   ganze Breite; zwei Spalten, damit 20 Sprachen ohne langes Rollen passen */
+.rh-sprachwahl-feld { position: relative; display: inline-flex; }
+.rh-sprachwahl-feld.breit { display: flex; }
+.rh-sprachwahl-feld.breit .rh-sprachwahl { inline-size: 100%; justify-content: flex-start; }
+.rh-sprachwahl-pfeil { margin-inline-start: auto; font-size: var(--marke); color: var(--text-3); }
+.rh-sprachliste { position: absolute; inset-block-start: calc(100% + 6px); inset-inline-end: 0; z-index: 60; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; padding: 4px; inline-size: max-content; max-inline-size: calc(100vw - 16px);
+  max-block-size: min(70vh, 520px); overflow-y: auto; background: var(--flaeche); border-radius: var(--r2); box-shadow: var(--schatten-schwebend); }
+.rh-sprachwahl-feld.breit .rh-sprachliste { inset-inline: 0; inline-size: auto; }
+.rh-sprachliste button { display: flex; align-items: center; gap: 10px; min-block-size: 40px; padding: 6px 12px; border: 0; border-radius: var(--r1);
+  background: transparent; color: var(--text); font: inherit; font-size: var(--klein); text-align: start; white-space: nowrap; cursor: pointer; }
+.rh-sprachliste button:hover, .rh-sprachliste button.aktiv { background: var(--akzent-weich); color: var(--akzent); }
+.rh-wahl h3 { margin: 0 0 8px; font-size: var(--marke); text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); font-weight: 600; }
+.rh-wahl .segment { display: flex; }
+/* Symbol und Text in Segmenten der eigenen Ansichten mit Abstand (RAD-37: in den Einstellungen klebten sie aneinander;
+   das Segment der Schale selbst hat keinen, Vorschlag am Appkern) */
+.rh-wahl .segment button, .rh-e-wert .segment button, .rh-e-neu-zeile .segment button { display: inline-flex; align-items: center;
+  justify-content: center; gap: 6px; }
+.rh-wahl .segment button { flex: 1; min-block-size: var(--rh-taste-klein); }
+.rh-schrift-wahl { display: grid; grid-template-columns: var(--rh-taste) minmax(0, 1fr) var(--rh-taste); gap: 8px; align-items: center; }
+.rh-schrift-wahl .knopf { block-size: var(--rh-taste); justify-content: center; padding: 0; }
+.rh-schrift-wahl output { text-align: center; font-family: var(--schrift-zahl); font-size: var(--gross); padding: 8px; border-radius: var(--r2); background-color: var(--mulde); box-shadow: var(--rh-mulde); }
+/* Wahl der Vorlage: sieben Vorlagen des Appkerns statt zweier im Entwurf, darum als Auswahl über die ganze Breite */
+.rh-wahl .auswahl, .rh-wahl .auswahl-knopf { inline-size: 100%; }
+.rh-konto { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.rh-konto-name { min-width: 0; overflow-wrap: anywhere; }
+.rh-konto .knopf { block-size: var(--rh-taste-klein); }
+.rh-konto .rueckfrage { grid-column: 1 / -1; }
+
+/* ═══ Meldung ═══ schwebt unten über der Abspielleiste, nie mitten im Lesefluss (Form des Rückgängig-Bands im Entwurf) */
+.rh-band { position: fixed; left: 0; right: 0; margin-inline: auto; inline-size: fit-content; bottom: var(--rh-band-unten, 150px); z-index: 60; display: flex; flex-wrap: wrap;
+  align-items: center; gap: 8px 12px; max-inline-size: calc(100% - 24px); padding: 10px 16px; border-radius: var(--r3); background-color: var(--karte);
+  background-image: var(--rh-erhaben); box-shadow: var(--rh-kante), var(--schatten-schwebend); font-size: var(--klein); color: var(--text); animation: rh-ein var(--ruhig) ease-out; }
+.rh-band > i { color: var(--led-bernstein); }
+.rh-band.gut > i { color: var(--gut); }
+.rh-band.fehler > i { color: var(--gefahr); }
+/* Löschen sieht überall gleich aus (RAD-70): ein gewöhnlicher Knopf, nur die Mülltonne in der Gefahrfarbe; gesperrt tritt sie zurück */
+.rh-loeschen { color: var(--gefahr); }
+:disabled > .rh-loeschen { color: inherit; }
+/* Hinweis zur Werbung (RAD-32, RAD-33): auf schmalen Geräten ohne die Angaben in Klammern (Entwurf radio-werbung, 7 und 8) */
+@media (max-width: 560px) { .rh-werbehinweis .rh-werbe-mehr { display: none; } }
+.rh-aufnahmehinweis > i { color: var(--rh-aufnahme); }
+.rh-band span { min-width: 0; }
+/* Ziel neuer Titel (RAD-145): bleibt stehen, darum eine Zeile */
+:root:not([data-kanzel]) .rh-band.rh-zielhinweis { flex-wrap: nowrap; padding-block: 6px; }
+:root:not([data-kanzel]) .rh-band.rh-zielhinweis > span { flex: 1; }
+@keyframes rh-ein { from { opacity: 0; translate: 0 10px; } }
+
+/* Mit Kanzel (RAD-74, Vorschlag C "Lasche"): die Meldung liegt hinter der Kanzel und fährt als Lasche über der Lautstärke
+   aus ihrem Hintergrund nach oben, im Material der Kanzel, oben gerundet. Das Gehäuse der Lautstärke verdeckt ihren
+   unteren Teil, der Inhalt steht darüber mittig untereinander: die erste fette Angabe als Kopfzeile im Stil der
+   Modulköpfe, darunter der Text, dann die Knöpfe. Maße der Kanzel aus spieler/kanzelmasse.ts. */
+:root[data-kanzel] .rh-band { z-index: 3; bottom: var(--rh-kanzel-oben, 150px); left: var(--rh-band-links, 12px);
+  right: var(--rh-band-rechts, 12px); inline-size: auto; max-inline-size: none; margin: 0; display: grid;
+  justify-items: center; text-align: center; gap: 10px; padding: 14px 20px calc(var(--rh-laut-ueberstand, 0px) + 14px);
+  border-radius: var(--r3) var(--r3) 0 0; background-color: var(--rh-geraet); background-image: var(--rh-geraet-bild);
+  color: var(--rh-geraet-tinte); box-shadow: 0 0 0 1px var(--rand-stark), 0 0 24px rgb(0 0 0 / .45);
+  animation: rh-ausfahren .46s cubic-bezier(.2, .8, .2, 1) both; }
+:root[data-kanzel] .rh-band > span > b:first-child { display: block; margin-bottom: 6px; font-size: var(--marke); font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--ak-tinte-2); }
+:root[data-kanzel] .rh-band:has(> span > b:first-child) > i { display: none; }   /* die Kopfzeile sagt, worum es geht */
+:root[data-kanzel] .rh-band { padding-inline: 48px; }   /* Platz für das X oben rechts */
+:root[data-kanzel] .rh-band > .rh-band-zu { position: absolute; top: 8px; right: 8px; inline-size: 32px; block-size: 32px; min-block-size: 0; }
+@keyframes rh-ausfahren { from { translate: 0 100%; } }
+
+@media (prefers-reduced-motion: reduce) { .rh-band, :root[data-kanzel] .rh-band { animation: none; } }
+
+/* ═══ Datenschutz und Herkunft (RAD-123) ═══ Fenster über allem, am Rechner als Karte, am Telefon fast im ganzen Bild */
+.rh-hinweise { inline-size: min(760px, calc(100vw - 20px)); max-inline-size: none; max-block-size: calc(100dvh - 40px); margin: auto; padding: 0;
+  border: 1px solid var(--rand-stark); border-radius: var(--r2); background-color: var(--karte); color: var(--text); box-shadow: var(--schatten-schwebend); overflow: hidden; }
+.rh-hinweise::backdrop { background: var(--rh-schleier); }
+.rh-hinweise-blatt { display: grid; grid-template-rows: auto minmax(0, 1fr); max-block-size: inherit; }
+.rh-hinweise-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 10px 18px; border-bottom: 1px solid var(--rand); }
+.rh-hinweise-kopf h2 { margin: 0; min-width: 0; font-size: var(--titel); display: flex; align-items: center; gap: 10px; }
+.rh-hinweise-kopf h2 i { color: var(--akzent); }
+.rh-hinweise-text { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 18px 22px; overflow-wrap: anywhere; }
+.rh-hinweise-text p { margin: 0 0 8px; line-height: 1.5; }
+.rh-hinweise-text .md-h2 { margin: 14px 0 6px; font-size: var(--titel); color: var(--text); }
+.rh-hinweise-text .md-h3 { margin: 16px 0 4px; font-size: var(--gross); color: var(--text); }
+.rh-hinweise-text a { color: var(--akzent); }
+.rh-hinweise-text hr { border: 0; border-top: 1px solid var(--rand); margin: 18px 0; }
+
+/* Halten statt Rückfrage (HaltenTaste): die Fläche füllt sich, solange gehalten wird */
+.halten { position: relative; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+.halten > * { position: relative; z-index: 1; }
+.halten > .halten-fuellung { position: absolute; z-index: 0; inset: 0 auto 0 0; background: color-mix(in srgb, var(--led-rot) 38%, transparent); pointer-events: none; }

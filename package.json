@@ -1,0 +1,33 @@
+{
+  "name": "countdown",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Countdown für Silvester und eigene Ereignisse, mit Feuerwerk auf der Grafikkarte",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "uebernehmen": "node tools/uebernehmen.mjs"
+  },
+  "dependencies": {
+    "@fontsource/orbitron": "5.2.8",
+    "appkern-oberflaeche": "github:HalloWelt42/appkern#befda13e219930836787e46e9639dec4b253205e"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "4.0.4",
+    "@tsconfig/svelte": "5.0.9",
+    "svelte": "5.53.7",
+    "svelte-check": "4.7.8",
+    "typescript": "5.9.3",
+    "vite": "5.4.21",
+    "vitest": "4.0.18"
+  },
+  "overrides": {
+    "@sveltejs/acorn-typescript": "1.0.9",
+    "acorn": "8.16.0",
+    "esrap": "2.2.3"
+  }
+}

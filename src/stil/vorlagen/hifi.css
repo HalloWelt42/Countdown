@@ -1,0 +1,73 @@
+/* Vorlage HiFi für das Radio: Marken des Aussehens (aus dem abgenommenen Entwurf mockups/radio-filter/vorlagen/hifi,
+   RAD-3). Rechnet mit den Marken der Vorlage HiFi des Appkerns (Bürstung, Korn, Licht von oben, Tiefe, Glanz) und gilt
+   mit data-vorlage="hifi" am Wurzelelement, in allen Breiten (auch am Telefon), hell und dunkel. Nur Marken; die Formen
+   stehen in bausteine.css. */
+
+:root[data-vorlage="hifi"], :root[data-vorlage="hifi"] :is([data-theme], [data-effekte]) {
+  /* ruhige Flächen: Lichtkante, flache Wölbung, weicher Schatten */
+  --rh-erhaben: var(--hifi-erhaben);
+  --rh-kante: var(--hifi-kante-ruhig);
+  --rh-schatten: var(--hifi-schatten-ruhig);
+  --rh-schatten-klein: 0 1px 2px rgb(0 0 0 / calc(.18 * var(--hifi-tiefe)));
+  --rh-schatten-hover: 0 0 0 1px var(--rand-stark), 0 4px 12px rgb(0 0 0 / calc(.25 * var(--hifi-tiefe)));
+  --rh-mulde: var(--hifi-mulde);
+  --rh-leiste-bild: var(--hifi-erhaben), var(--hifi-buerste);
+  --rh-glanz-kante: inset 0 1px 0 rgb(255 255 255 / calc(.16 * var(--hifi-glanz)));
+  --rh-ecke-geraet: calc(var(--r3) + 4px);
+  --rh-ecke-zeile: var(--r3);
+
+  /* Geräte: gebürstetes Aluminium mit Licht von oben */
+  --rh-geraet: var(--hifi-metall-front);
+  --rh-geraet-bild: var(--hifi-licht-oben), var(--hifi-buerste);
+  --rh-seitenleiste-bild: var(--hifi-koernung);   /* Seitenleiste gleichmäßig gekörnt, ohne Verlauf (RAD-70) */
+  /* Grund der Seite wie der body der Vorlage; mit background-attachment: fixed deckungsgleich für Flächen, die ihn
+     verdecken müssen (klebender Spaltenkopf, RAD-70) */
+  --rh-grund-bild: radial-gradient(ellipse 90% 60% at 50% -12%, var(--hifi-grund-licht), transparent 72%), var(--hifi-koernung);
+  --rh-geraet-tinte: var(--hifi-metall-tinte);
+  --rh-geraet-tinte-2: var(--hifi-metall-tinte-2);
+  --rh-geraet-kante: var(--hifi-kante-geraet);
+  --rh-geraet-schatten: var(--hifi-schatten-geraet);
+  --rh-geraet-schatten-klein: var(--hifi-kante-geraet), 0 2px 6px rgb(0 0 0 / calc(.35 * var(--hifi-tiefe)));
+  /* Kanzel und das Gehäuse der Lautstärke werfen ihren Schatten leicht nach oben auf den Inhalt: Tiefe wie beim Kopf, nur
+     gespiegelt (RAD-72) */
+  --rh-schatten-nach-oben: 0 -3px 6px rgb(0 0 0 / calc(.4 * var(--hifi-tiefe))), 0 -10px 24px rgb(0 0 0 / calc(.45 * var(--hifi-tiefe)));
+  --rh-kanzel-schatten: inset 0 1px 0 rgb(255 255 255 / calc(.16 * var(--hifi-glanz))), 0 -1px 0 rgb(0 0 0 / .55), var(--rh-schatten-nach-oben);
+  --rh-tafel-dunkel: rgb(0 0 0 / calc(.10 + .1 * var(--hifi-tiefe)));
+  --rh-zeile-auf-geraet: rgb(255 255 255 / calc(.04 * var(--hifi-glanz)));
+
+  /* Navigation: Metallplatte, gewählter Bereich erhaben auf dunkler Schiene */
+  --rh-nav-an: #2a2e35;
+  --rh-nav-an-schatten: inset 0 1px 0 rgb(255 255 255 / calc(.14 * var(--hifi-glanz))), 0 1px 3px rgb(0 0 0 / .6);
+  --rh-nav-tinte: var(--ak-mulde-tinte);
+  --rh-nav-tinte-an: var(--ak-mulde-tinte-an);
+  --rh-nav-tinte-aktiv: var(--akzent-flaeche); /* gewählter Bereich leuchtet auf dunklem Metall */
+  --rh-nav-schiene: var(--ak-mulde);
+
+  /* Logo und Prägung */
+  --rh-lack-bild: var(--hifi-licht-oben), var(--hifi-koernung);
+  --rh-praegung: 0 1px 1px rgb(0 0 0 / .4);
+  --rh-logo-schein: 0 1px 0 rgb(0 0 0 / calc(.35 * var(--hifi-tiefe))), 0 0 calc(14px * var(--ak-leuchten)) color-mix(in srgb, var(--rh-logo) 45%, transparent);
+
+  /* Schleier und Spieler */
+  --rh-schleier: rgb(0 0 0 / .42);
+  --rh-blatt-schatten: 0 -12px 34px rgb(0 0 0 / .5);
+  --rh-spieler-schatten: inset 0 1px 0 rgb(255 255 255 / calc(.16 * var(--hifi-glanz))), 0 -8px 18px -8px rgb(0 0 0 / .5);
+}
+
+/* Displays im hellen Thema (RAD-80, Wahl A Marineblau): dunkelblaues Glas, heller als nachts, flachere Tiefe; alle
+   Leuchtziffern und die Leuchtschrift in einem hellen Blau (Treffer, Zeit, Anzeige, Folgen, Aufnahmen, Bestand der
+   Einstellungen). Die Pegel der Lautstärke behalten ihre Farben, dort tragen sie Bedeutung. */
+:root[data-vorlage="hifi"][data-theme="hell"], :root[data-vorlage="hifi"]:not([data-theme]) {
+  --rh-glas-hell: #0f2f5c;
+  --rh-leuchte-hell: #cfe8ff;
+  --ak-glas: var(--rh-glas-hell);
+  --rh-anzeige: var(--rh-leuchte-hell);
+  --hifi-ankreuz-leuchte: var(--rh-glas-hell); /* angekreuzt marineblau statt Gelb auf heller Mulde (RAD-82) */
+  --ak-glas-tiefe: inset 0 2px 6px rgb(0 0 0 / .35), 0 0 0 1px rgb(0 0 0 / .25);
+}
+/* nicht in Bereichen, die selbst dunkel bleiben (Countdown vor dem Nachthimmel) */
+:root[data-vorlage="hifi"][data-theme="hell"] ak-segmente:not([data-theme="dunkel"] *), :root[data-vorlage="hifi"]:not([data-theme]) ak-segmente:not([data-theme="dunkel"] *) {
+  --led-gruen: var(--rh-leuchte-hell); --led-rot: var(--rh-leuchte-hell); --led-bernstein: var(--rh-leuchte-hell);
+  --led-gelb: var(--rh-leuchte-hell); --led-weiss: var(--rh-leuchte-hell); --led-blau: var(--rh-leuchte-hell);
+  --rh-aufnahme: var(--rh-leuchte-hell);
+}
