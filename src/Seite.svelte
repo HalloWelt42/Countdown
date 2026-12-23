@@ -4,13 +4,11 @@
   import Countdownbild from "./components/ereignisse/Countdownbild.svelte";
   import Ladebild from "./components/ereignisse/Ladebild.svelte";
   import TonTaste from "./components/ereignisse/TonTaste.svelte";
-  import Kaffeetasse from "./teile/Kaffeetasse.svelte";
   import Tafel from "./teile/Tafel.svelte";
   import VollbildTaste from "./components/ereignisse/VollbildTaste.svelte";
   import { ENDSPURT_MS, stellen, uhr } from "./lib/ereignisse/rechnen";
   import { dauer } from "./lib/ereignisse/sprache";
   import { ereignisname, ereignisse } from "./lib/ereignisse/stand.svelte";
-  import { github, PROFIL, QUELLCODE, sterneLaden } from "./lib/github.svelte";
   import { t } from "./lib/i18n.svelte.js";
   import { geraetespracheAnwenden } from "./lib/sprache";
   import { countdownOffen } from "./lib/telefon/wachHalten.svelte.js";
@@ -18,9 +16,7 @@
   import { vollbild } from "./lib/vollbild.svelte";
 
   const RUHE_MS = 6000;
-  const SPENDE = "https://ko-fi.com/HalloWelt42";
   geraetespracheAnwenden();
-  void sterneLaden();
   // beim ersten Start alles holen, danach stockt nichts mehr
   void ereignisse.bereiten();
 
@@ -80,11 +76,8 @@
     <button class="rund" type="button" aria-label={teilenText} title={teilenText} onclick={teilen}><i class="fa-solid {kopiert ? "fa-check" : "fa-share-nodes"}"></i></button>
   </div>
 
-  <footer class="cd-fuss">
-    <a href={PROFIL} target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>HalloWelt42</a>
-    <a href={QUELLCODE} target="_blank" rel="noopener" title={t("neues.sterne")} aria-label={t("neues.sterne")}><i class="fa-solid fa-star"></i>{github.sterne ?? ""}</a>
-    <a href={SPENDE} target="_blank" rel="noopener" title="Ko-fi" aria-label="Ko-fi"><Kaffeetasse /></a>
-  </footer>
+  <!-- GitHub, Sterne, Kaffeekasse und Installieren: Baustein des Appkerns, der Ablauf für GitHub Pages legt ihn dazu -->
+  <footer class="cd-fuss"><seiten-fuss></seiten-fuss></footer>
 </main>
 
 {#if tafel}
