@@ -1,14 +1,14 @@
 {
   "quelle": "https://github.com/HalloWelt42/RadioHub",
-  "stand": "4a8a30a34d7379d59b985e8477e678a7fae13572",
-  "version": "0.60.4",
+  "stand": "b5d34ae271feb0da8f7603a9fc7e9cc5c200ce87",
+  "version": "0.60.5",
   "dateien": {
     "lib/ereignisse/ablage.ts": "3c3b53c9350a3d0d",
     "lib/ereignisse/rechnen.ts": "204377e133756770",
     "lib/ereignisse/sprache.ts": "911d2efae96f510a",
     "lib/ereignisse/stand.svelte.ts": "19e40795dd01952b",
     "lib/ereignisse/show/buehne.ts": "77c2ea2e0e3b0201",
-    "lib/ereignisse/show/feuerwerk-licht.js": "0f9d3285895f325d",
+    "lib/ereignisse/show/feuerwerk-licht.js": "3dafd99996c0f857",
     "lib/ereignisse/show/klang/QUELLEN.md": "46def417beb55e09",
     "lib/ereignisse/show/klang/gross.mp3": "4e2971b8096a1530",
     "lib/ereignisse/show/klang/heuler-1.mp3": "5d21a5c4d765d6a3",
