@@ -2,6 +2,7 @@
   // Die ganze Seite ist der Countdown: das Bild aus RadioHub füllt das Fenster, oben rechts liegen Ton, Vollbild und
   // Einstellungen, unten steht leise, von wem es kommt. Ruht die Maus, treten Tasten und Fußzeile zurück.
   import Countdownbild from "./components/ereignisse/Countdownbild.svelte";
+  import Ladebild from "./components/ereignisse/Ladebild.svelte";
   import TonTaste from "./components/ereignisse/TonTaste.svelte";
   import Tafel from "./teile/Tafel.svelte";
   import VollbildTaste from "./components/ereignisse/VollbildTaste.svelte";
@@ -18,6 +19,8 @@
   const RUHE_MS = 6000;
   geraetespracheAnwenden();
   void sterneLaden();
+  // beim ersten Start alles holen, danach stockt nichts mehr
+  void ereignisse.bereiten();
 
   const c = $derived(ereignisse.countdown);
   let mitShow = $state(false), tafel = $state(false), ruht = $state(false);
@@ -54,7 +57,7 @@
 
 <!-- immer dunkel: dahinter liegt der Nachthimmel; der gewählte Modus gilt für die Einstellungen -->
 <main class="er-ebene cd-seite" data-theme="dunkel" class:feiern={!!c && c.rest <= 0} class:mit-show={mitShow && !!c} class:ruht={ruht && !tafel}>
-  {#if c}<Countdownbild {c} tonAn={ereignisse.ton} bind:mitShow />{/if}
+  {#if ereignisse.laedt !== null}<Ladebild anteil={ereignisse.laedt} />{:else if c}<Countdownbild {c} tonAn={ereignisse.ton} bind:mitShow />{/if}
 
   <div class="cd-tasten">
     {#if ereignisse.inVorschau}

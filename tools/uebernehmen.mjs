@@ -18,7 +18,7 @@ const DATEIEN = [
   "lib/vollbild.svelte.ts", "lib/telefon/wachHalten.svelte.js",
   "lib/i18n.js", "lib/i18n.svelte.js", "lib/darstellung-vorab.ts", "lib/darstellung.svelte.ts", "lib/sprache.ts", "lib/radio/statisch/speicher.ts",
   "lib/locales/ereignisse",
-  "components/ereignisse/Countdownbild.svelte", "components/ereignisse/TonTaste.svelte", "components/ereignisse/VollbildTaste.svelte", "components/ereignisse/feuerwerk.ts",
+  "components/ereignisse/Countdownbild.svelte", "components/ereignisse/Ladebild.svelte", "components/ereignisse/TonTaste.svelte", "components/ereignisse/VollbildTaste.svelte", "components/ereignisse/feuerwerk.ts",
   "components/einstellungen/EreignisseTeil.svelte", "components/einstellungen/SilvesterTeil.svelte", "components/einstellungen/Karte.svelte",
   "components/bausteine/HaltenTaste.svelte", "components/bausteine/Schalter.svelte",
   "stil/radio-marken.css", "stil/vorlagen/grund.css", "stil/vorlagen/hifi.css", "stil/bausteine.css", "stil/einstellungen.css",

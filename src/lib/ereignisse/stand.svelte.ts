@@ -12,6 +12,8 @@ const SCHLUESSEL_LANG = "countdown_countdown_lang";
 const SCHLUESSEL_MINUTEN = "countdown_countdown_minuten";
 const NEU_LADEN_MS = 10 * 60_000;      // ein anderes Gerät kann etwas geändert haben
 export const VORSCHAU_MS = 10_000;
+/** länger wartet niemand auf die Show; was dann fehlt, kommt nach */
+const LADEN_HOECHSTENS_MS = 20_000;
 /** Länge der langen Show in Minuten */
 export const LANGE_SHOW = { min: 5, max: 90, schritt: 5, vorgabe: 10 } as const;
 
@@ -43,6 +45,10 @@ class Ereignisstand {
   minuten = $state(gemerkteMinuten());
   /** so lange wird gefeiert */
   readonly feierMs = $derived(this.lang ? this.minuten * 60_000 : FEIER_MS);
+  /** Fortschritt der Show, die gerade geladen wird, 0 bis 1; sonst null */
+  laedt = $state<number | null>(null);
+  private bereit = false;
+  private vorschauNr = 0;
   private vorschau = $state<{ ereignis: Ereignis; ziel: number } | null>(null);
   /** Zeitpunkt, dessen große Ansicht geschlossen wurde, und bis zu welcher Stufe: in der letzten Minute kommt sie noch einmal,
    *  damit niemand den Moment verpasst */
@@ -69,13 +75,30 @@ class Ereignisstand {
     this.liste = this.liste.filter((e) => e.id !== id);
   }
 
-  vorschauZeigen(ereignis: Ereignis): void {
+  /** Klänge und Feuerwerk vor dem ersten Start holen, damit danach nichts stockt */
+  async bereiten(): Promise<void> {
+    if (this.bereit || !this.show) return;
+    this.laedt ??= 0;
+    try {
+      const { vorratLaden } = await import("./show/vorrat");
+      await Promise.race([vorratLaden((anteil) => { if (this.laedt !== null) this.laedt = anteil; }), new Promise((ok) => setTimeout(ok, LADEN_HOECHSTENS_MS))]);
+    } catch { /* ohne Vorrat startet die Show trotzdem und lädt nach */ }
+    this.bereit = true;
+    this.laedt = null;
+  }
+
+  async vorschauZeigen(ereignis: Ereignis): Promise<void> {
+    const nr = ++this.vorschauNr;
+    await this.bereiten();
+    if (nr !== this.vorschauNr) return;                       // inzwischen geschlossen oder eine andere gewählt
     this.jetzt = Date.now();
     this.vorschau = { ereignis, ziel: this.jetzt + VORSCHAU_MS };
   }
 
   schliessen(): void {
-    if (this.vorschau) this.vorschau = null;
+    this.vorschauNr++;
+    if (this.laedt !== null) this.laedt = null;
+    else if (this.vorschau) this.vorschau = null;
     else if (this.countdown) this.geschlossen = { ziel: this.countdown.ziel, stufe: stufe(this.countdown.rest) };
     this.offen = false;
   }
