@@ -1,6 +1,7 @@
 // Stand der Ereignisse (RAD-198): die Liste, einmal geladen und von Kopf, großer Ansicht und Einstellungen geteilt, dazu
 // eine gemeinsame Sekundenuhr. Ob sich die große Ansicht fünf Minuten vorher von selbst öffnet, gilt je Gerät.
 import { ereignisablage } from "$ziel/ereignisse";
+import { untrack } from "svelte";
 import { t } from "../i18n.svelte.js";
 import { aktueller, ENDSPURT_MS, FEIER_MS, SILVESTER, stufe, type Countdown, type Ereignis, type EreignisEntwurf } from "./rechnen";
 
@@ -104,8 +105,11 @@ class Ereignisstand {
     try { localStorage.setItem(SCHLUESSEL_MINUTEN, String(this.minuten)); } catch { /* privates Fenster: gilt bis zum Schließen */ }
   }
 
-  /** Uhr und Liste, solange die App offen ist; liefert das Aufräumen */
-  starten(): () => void {
+  /** Uhr und Liste, solange die App offen ist; liefert das Aufräumen. Steht in einem $effect und darf dort nichts beobachten:
+   *  sie liest, was sie selbst schreibt, und stieße sich sonst ohne Ende neu an */
+  starten(): () => void { return untrack(() => this.laufen()); }
+
+  private laufen(): () => void {
     void this.laden();
     let uhr = 0;
     const tick = () => {
